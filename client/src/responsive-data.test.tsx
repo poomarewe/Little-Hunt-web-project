@@ -12,6 +12,47 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe('responsive data feedback', () => {
+  it('retries a temporary read error once and returns the recovered response', async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(reply({ message: 'Busy' }, 503))
+      .mockResolvedValueOnce(reply({ name: 'Recovered' }));
+    vi.stubGlobal('fetch', fetch);
+    expect(await api('/products/retry-read')).toEqual({ name: 'Recovered' });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+  it('bounds read retries and never repeats writes or permission errors', async () => {
+    const fetch = vi.fn().mockResolvedValue(reply({ message: 'Busy' }, 500));
+    vi.stubGlobal('fetch', fetch);
+    await expect(api('/products/retry-limit')).rejects.toThrow('Busy');
+    expect(fetch).toHaveBeenCalledTimes(2);
+    fetch.mockClear();
+    await expect(api('/orders', { method: 'POST', body: '{}' })).rejects.toThrow('Busy');
+    expect(fetch).toHaveBeenCalledOnce();
+    fetch.mockClear().mockResolvedValue(reply({ message: 'Sign in' }, 401));
+    await expect(api('/cart')).rejects.toThrow('Sign in');
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+  it('cancels a pending retry when navigating away', async () => {
+    const controller = new AbortController();
+    const fetch = vi.fn().mockResolvedValue(reply({ message: 'Busy' }, 503));
+    vi.stubGlobal('fetch', fetch);
+    const request = api('/products/retry-abort', { signal: controller.signal });
+    const rejected = expect(request).rejects.toMatchObject({ name: 'AbortError' });
+    await Promise.resolve();
+    controller.abort();
+    await rejected;
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+  it('retries a network read failure once', async () => {
+    const fetch = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce(reply({ name: 'Online' }));
+    vi.stubGlobal('fetch', fetch);
+    expect(await api('/products/network-retry')).toEqual({ name: 'Online' });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
   it('retains content during background refresh and ignores an obsolete route response', async () => {
     let finish: (value: unknown) => void = () => {};
     vi.stubGlobal(

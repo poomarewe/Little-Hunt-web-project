@@ -29,14 +29,16 @@ export class ApiError extends Error {
   }
 }
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const writing = !!options.method && !['GET', 'HEAD'].includes(options.method);
+  const method = (options.method || 'GET').toUpperCase();
+  const writing = !['GET', 'HEAD'].includes(method);
+  const canRetry = method === 'GET' || method === 'HEAD';
   const invalidates = writing && (path.startsWith('/auth/') || cacheable(path));
   if (writing && path.startsWith('/auth/')) {
     resourceCache.clear();
     cacheEpoch++;
   }
   const epoch = cacheEpoch;
-  const response = await fetch(`/api${path}`, {
+  const requestOptions: RequestInit = {
     ...options,
     credentials: 'same-origin',
     headers: {
@@ -45,7 +47,34 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
         : {}),
       ...options.headers,
     },
-  });
+  };
+  let response: Response;
+  for (let attempt = 0; ; attempt++) {
+    options.signal?.throwIfAborted();
+    try {
+      response = await fetch(`/api${path}`, requestOptions);
+      if (!canRetry || attempt > 0 || ![500, 502, 503, 504].includes(response.status)) break;
+      // Release the failed response before trying a transient read failure once.
+      await response.body?.cancel();
+    } catch (error) {
+      if (!canRetry || attempt > 0 || options.signal?.aborted || !(error instanceof TypeError))
+        throw error;
+    }
+    await new Promise<void>((resolve, reject) => {
+      const signal = options.signal;
+      const abort = () => {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', abort);
+        reject(signal?.reason || new DOMException('Aborted', 'AbortError'));
+      };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener('abort', abort);
+        resolve();
+      }, 350);
+      signal?.addEventListener('abort', abort, { once: true });
+      if (signal?.aborted) abort();
+    });
+  }
   if (response.status === 204) {
     if (invalidates) {
       resourceCache.clear();

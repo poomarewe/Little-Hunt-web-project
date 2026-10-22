@@ -1988,6 +1988,14 @@ button.danger:disabled {
   padding-bottom: 20px;
 }
 
+@media (max-width: 639px) {
+  .product-copy strong,
+  .product-quick-add {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
+
 /* Editorial surfaces for account, checkout, and management pages. */
 .icon-phosphor {
   display: none;

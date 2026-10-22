@@ -11,8 +11,8 @@ export function createDatabasePool(connectionString = env.databaseUrl) {
     for (const key of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) url.searchParams.delete(key);
   const pool = new pg.Pool({
     connectionString: url.toString(),
-    max: env.serverless ? 1 : 5,
-    connectionTimeoutMillis: 5000,
+    max: env.serverless ? 3 : 5,
+    connectionTimeoutMillis: env.serverless ? 10000 : 5000,
     idleTimeoutMillis: env.serverless ? 5000 : 30000,
     ...(env.serverless ? { maxLifetimeSeconds: 60 } : {}),
     query_timeout: 5000,

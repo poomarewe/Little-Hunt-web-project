@@ -12,7 +12,8 @@
     "db:migrate": "tsx src/scripts/setup.ts migrate",
     "db:seed": "tsx src/scripts/setup.ts seed",
     "admin:create": "tsx src/scripts/setup.ts admin",
-    "images:migrate": "tsx src/scripts/migrate-images.ts"
+    "images:migrate": "tsx src/scripts/migrate-images.ts",
+    "catalog:refresh": "tsx src/scripts/refresh-catalog.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

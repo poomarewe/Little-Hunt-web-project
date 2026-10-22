@@ -46,6 +46,7 @@ describe('load more gallery', () => {
         .fn()
         .mockResolvedValueOnce(response({ items: [product(1)], total: 2, page: 1, pageSize: 1 }))
         .mockResolvedValueOnce(response({ message: 'Connection interrupted' }, 503))
+        .mockResolvedValueOnce(response({ message: 'Connection interrupted' }, 503))
         .mockResolvedValueOnce(response({ items: [product(2)], total: 2, page: 2, pageSize: 1 })),
     );
     const { result } = renderHook(() => useProductFeed(''));
