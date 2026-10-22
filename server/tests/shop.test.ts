@@ -296,6 +296,32 @@ describe('shop integration with isolated PostgreSQL', () => {
     expect(edited.body.name).toBe('Edited');
     expect((await request(app).get('/api/products/not-a-uuid')).status).toBe(400);
   });
+  it('keeps seeded product order stable across pages and changes it for another session', async () => {
+    for (let index = 0; index < 25; index++)
+      await db.query(
+        'INSERT INTO products(id,sku,name,description,price,brand_id,type_id) VALUES($1,$2,$3,$4,$5,$6,$7)',
+        [
+          randomUUID(),
+          `RANDOM-${index}`,
+          `Random product ${index}`,
+          'Description',
+          100,
+          ids.brand,
+          ids.type,
+        ],
+      );
+    const first = await request(app).get('/api/products?seed=session-a&page=1');
+    const second = await request(app).get('/api/products?seed=session-a&page=2');
+    const again = await request(app).get('/api/products?seed=session-a&page=1');
+    const other = await request(app).get('/api/products?seed=session-b&page=1');
+    expect(first.status).toBe(200);
+    const idsOf = (response: { body: { items: { id: string }[] } }) =>
+      response.body.items.map((item) => item.id);
+    expect(idsOf(first)).toEqual(idsOf(again));
+    expect(new Set([...idsOf(first), ...idsOf(second)]).size).toBe(24);
+    expect(idsOf(first)).not.toEqual(idsOf(other));
+    expect((await request(app).get('/api/products?seed=invalid%20seed')).status).toBe(400);
+  });
   it('validates and normalizes real images, rejects disguised and oversize uploads', async () => {
     const c = await cookie(),
       a = await adminCookie();

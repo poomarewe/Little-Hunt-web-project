@@ -1525,6 +1525,101 @@
   background: rgb(246 246 246 / 88%);
 }
 
+.catalog-batch {
+  overflow-anchor: none;
+}
+.catalog-batches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.catalog-column {
+  min-width: 0;
+}
+.catalog-column .product-grid {
+  column-count: 1;
+}
+@media (min-width: 640px) {
+  .catalog-batches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .catalog-batches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.rail-footer {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .site-footer {
+    display: none;
+  }
+  .navigation-rail .rail-footer {
+    display: flex;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 184px;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 150ms, visibility 0ms;
+  }
+  .rail-footer .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .rail-footer .footer-brand > a {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .rail-footer .footer-brand > span,
+  .rail-footer nav {
+    font-size: 10px;
+    color: var(--color-muted);
+  }
+  .rail-footer nav {
+    display: flex;
+    gap: 16px;
+  }
+  .navigation-rail .rail-account {
+    transition: padding-bottom 220ms;
+  }
+  .navigation-rail:hover .rail-account {
+    padding-bottom: 110px;
+    transition-delay: 1s;
+  }
+  .navigation-rail:hover .rail-footer {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 1.08s;
+  }
+  .navigation-rail:has(:focus-visible) .rail-account {
+    padding-bottom: 110px;
+    transition-delay: 0s;
+  }
+  .navigation-rail:has(:focus-visible) .rail-footer {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigation-rail .rail-footer,
+  .navigation-rail .rail-account {
+    transition-duration: 0ms;
+  }
+}
+
 .product-card-link {
   display: block;
 }

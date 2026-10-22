@@ -202,7 +202,7 @@ const endpoints: Endpoint[] = [
     path: '/products',
     summary: 'Browse, search and filter the catalog',
     access: 'public',
-    query: ['q', 'brandId', 'typeId', 'page'],
+    query: ['q', 'brandId', 'typeId', 'page', 'seed'],
     output: object({
       items: array('Product'),
       total: { type: 'integer' },
@@ -436,15 +436,19 @@ for (const e of endpoints) {
       schema:
         q === 'page'
           ? { type: 'integer', minimum: 1, default: 1 }
-          : q.endsWith('Id')
-            ? uuid
-            : { ...string, maxLength: 150 },
+          : q === 'seed'
+            ? { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]{1,64}$' }
+            : q.endsWith('Id')
+              ? uuid
+              : { ...string, maxLength: 150 },
       description:
         q === 'page'
           ? '12 products per page'
-          : q === 'q'
-            ? 'Search name, SKU and description'
-            : `Filter ${q}`,
+          : q === 'seed'
+            ? 'Stable shuffle seed for a browsing session; omit for creation order'
+            : q === 'q'
+              ? 'Search name, SKU and description'
+              : `Filter ${q}`,
     });
   const status = String(e.status ?? 200),
     responses: Record<string, unknown> = {

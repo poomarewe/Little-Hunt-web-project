@@ -5,6 +5,7 @@ import { money, prefetchResource } from './api';
 import { useInstantCartAdd } from './cart-add';
 import { useSession } from './session';
 import { Icon } from './design';
+import catalogImageSizes from './catalog-image-sizes.json';
 export { Notice } from './notifications';
 import { Notice } from './notifications';
 export function LoadState({
@@ -50,10 +51,12 @@ export function ProductImage({
   url,
   name,
   className,
+  dimensions,
 }: {
   url: string | null;
   name: string;
   className?: string;
+  dimensions?: number[];
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   return url && failedUrl !== url ? (
@@ -62,6 +65,9 @@ export function ProductImage({
       src={url}
       alt={name}
       loading="lazy"
+      decoding="async"
+      width={dimensions?.[0]}
+      height={dimensions?.[1]}
       onError={() => setFailedUrl(url)}
     />
   ) : (
@@ -92,7 +98,14 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={`${product.name} ${money(product.price)}`}
       >
         <div className="product-image">
-          <ProductImage url={product.imageUrl} name={product.name} className="product-photo" />
+          <ProductImage
+            url={product.imageUrl}
+            name={product.name}
+            className="product-photo"
+            dimensions={
+              (catalogImageSizes as Record<string, number[]>)[product.imageUrl || ''] || [800, 1000]
+            }
+          />
         </div>
         <div className="product-copy">
           <span className="muted small">

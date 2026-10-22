@@ -4,7 +4,8 @@ import CatalogSearch from '../CatalogSearch';
 import { useProductFeed } from '../catalog-feed';
 import { money, useResource } from '../api';
 import { useInstantCartAdd } from '../cart-add';
-import { LoadState, Notice, ProductCard, ProductImage, GallerySkeleton } from '../components';
+import { ProductGallery } from '../ProductGallery';
+import { LoadState, Notice, ProductImage, GallerySkeleton } from '../components';
 import type { Product, Lookup } from '../types';
 import { useSession } from '../session';
 import { Icon } from '../design';
@@ -83,11 +84,7 @@ export function Catalog() {
           error={list.data ? '' : list.error}
           retry={list.refresh}
         >
-          <div className="product-grid">
-            {list.data?.items.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+          <ProductGallery key={feedParams.toString()} batches={list.batches} />
           {list.data?.items.length === 0 && (
             <p className="empty">No products found. Try another search or filter.</p>
           )}
@@ -101,9 +98,9 @@ export function Catalog() {
         {list.data && (
           <div className="pagination load-more">
             <p className="muted small" aria-live="polite">
-              Showing {list.data.items.length} of {list.data.total} items
+              {list.data.total.toLocaleString('en-US')} products · Keep exploring
             </p>
-            {list.data.items.length < list.data.total && !list.error && (
+            {list.data.total > 0 && !list.error && (
               <button
                 className="secondary"
                 disabled={list.loading}

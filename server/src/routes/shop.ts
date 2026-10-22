@@ -112,6 +112,10 @@ export function shopRoutes(options: ShopOptions) {
         brandId: uuid.optional(),
         typeId: uuid.optional(),
         page: z.coerce.number().int().min(1).max(100000).default(1),
+        seed: z
+          .string()
+          .regex(/^[a-zA-Z0-9_-]{1,64}$/)
+          .optional(),
       })
       .parse(req.query);
     res.json(await products(db, input));

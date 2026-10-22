@@ -17,6 +17,7 @@ import { Catalog, ProductDetail } from './pages/Catalog';
 import { AuthPage, Profile } from './pages/Account';
 import { CartPage, Orders, OrderDetail } from './pages/Orders';
 import { AdminProducts, AdminProductEdit, AdminMembers, MemberOrders } from './pages/Admin';
+import ShopFooter from './ShopFooter';
 
 function Guard({ children, role }: { children: ReactNode; role?: 'member' | 'admin' }) {
   const { user, loading, error, refreshUser } = useSession();
@@ -147,13 +148,7 @@ function Layout() {
         </Routes>
       </main>
       <BottomNavigation role={session.user?.role} cartCount={session.cartCount} />
-      <footer className="site-footer">
-        <div className="footer-brand"><Link to="/home">little haunt</Link><span>Little joys, every day.</span></div>
-        <nav aria-label="Footer navigation">
-          <Link to="/home">Shop</Link>
-          <Link to={session.user ? '/profile' : '/login'}>Account</Link>
-        </nav>
-      </footer>
+      <ShopFooter accountHref={session.user ? '/profile' : '/login'} />
     </div>
   );
 }

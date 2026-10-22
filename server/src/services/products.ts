@@ -7,7 +7,7 @@ const productJoins =
   'FROM products p JOIN brands b ON b.id=p.brand_id JOIN product_types t ON t.id=p.type_id';
 export async function products(
   db: Queryable,
-  input: { q?: string; brandId?: string; typeId?: string; page: number },
+  input: { q?: string; brandId?: string; typeId?: string; page: number; seed?: string },
 ) {
   const values: unknown[] = [];
   const filters: string[] = [];
@@ -27,8 +27,13 @@ export async function products(
   }
   const where = filters.length ? `WHERE ${filters.join(' AND ')}` : '';
   const count = await db.query(`SELECT count(*)::int AS total ${productJoins} ${where}`, values);
+  let order = 'p.created_at,p.id';
+  if (input.seed) {
+    values.push(input.seed);
+    order = `md5(p.id::text || $${values.length}::text),p.id`;
+  }
   const result = await db.query(
-    `SELECT ${productFields} ${productJoins} ${where} ORDER BY p.created_at,p.id LIMIT 12 OFFSET $${values.length + 1}`,
+    `SELECT ${productFields} ${productJoins} ${where} ORDER BY ${order} LIMIT 12 OFFSET $${values.length + 1}`,
     [...values, (input.page - 1) * 12],
   );
   return { items: result.rows, total: count.rows[0].total, page: input.page, pageSize: 12 };
