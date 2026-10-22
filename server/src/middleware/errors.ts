@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import multer from 'multer';
 import { HttpError } from '../services/validation.js';
+import { reportServerError } from '../services/diagnostics.js';
 export const notFound: RequestHandler = (_request, response) => {
   response.status(404).json({ message: 'Endpoint not found.' });
 };
@@ -52,6 +53,7 @@ export const errorHandler: ErrorRequestHandler = (error, _request, response, _ne
     return;
   }
   const badJson = error instanceof SyntaxError && 'status' in error && error.status === 400;
+  if (!badJson) reportServerError('API request failed', error);
   response
     .status(badJson ? 400 : 500)
     .json({ message: badJson ? 'Invalid JSON body.' : 'An unexpected error occurred.' });
