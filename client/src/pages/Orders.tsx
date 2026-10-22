@@ -1,3 +1,4 @@
+import { useConfirmation } from '../confirmation';
 import { Icon } from '../design';
 import { useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
@@ -12,6 +13,7 @@ export function CartPage() {
     checkout = useAction(),
     session = useSession(),
     navigate = useNavigate();
+  const { confirm, confirmationDialog } = useConfirmation();
   const pendingMutation = useRef(false);
   function mutate(work: () => Promise<unknown>, change: (cart: Cart) => Cart) {
     if (pendingMutation.current || checkout.busy || !resource.data) return;
@@ -57,12 +59,10 @@ export function CartPage() {
   }
   return (
     <section className="content secondary-page">
+      {confirmationDialog}
       <p className="eyebrow">A FEW GOOD FINDS</p>
       <div className="page-title-row">
         <h1>Shopping cart</h1>
-        <Link className="page-return" to="/home">
-          Continue shopping <Icon name="arrow" />
-        </Link>
       </div>
       <Notice {...action} />
       <Notice {...checkout} />
@@ -152,8 +152,16 @@ export function CartPage() {
                     <button
                       className="danger"
                       disabled={action.busy || checkout.busy}
-                      onClick={() => {
-                        if (window.confirm('Remove all items from your cart?'))
+                      onClick={async () => {
+                        if (
+                          await confirm({
+                            title: 'Clear your cart?',
+                            message:
+                              'All items will be removed from your cart. You can add them again anytime.',
+                            confirmLabel: 'Clear cart',
+                            danger: true,
+                          })
+                        )
                           mutate(
                             () => api('/cart', json('DELETE')),
                             (cart) => ({ ...cart, items: [], quantity: 0, total: '0.00' }),
@@ -177,17 +185,21 @@ export function CartPage() {
                   </p>
                   <button
                     disabled={action.busy || checkout.busy}
-                    onClick={() => {
+                    onClick={async () => {
+                      const cart = resource.data!;
                       if (
-                        !window.confirm(
-                          'Confirm this order? Confirmed orders cannot be edited or deleted.',
-                        )
+                        !(await confirm({
+                          title: 'Place your order?',
+                          message: 'Confirmed orders cannot be edited or deleted.',
+                          detail: `${cart.quantity} items · Total ${money(cart.total)}. No online payment will be collected.`,
+                          confirmLabel: 'Confirm order',
+                        }))
                       )
                         return;
                       void checkout.run(async () => {
                         const order = await api<Cart>(
                           '/cart/confirm',
-                          json('POST', { cartId: resource.data!.id }),
+                          json('POST', { cartId: cart.id }),
                         );
                         void session.refreshCart();
                         navigate(`/orders/${order.id}`);
@@ -279,7 +291,7 @@ function ExpandedOrder({ id }: { id: string }) {
     </LoadState>
   );
 }
-function HistoryCard({ order }: { order: Order }) {
+export function HistoryCard({ order }: { order: Order }) {
   const [opened, setOpened] = useState(false);
   const [loaded, setLoaded] = useState(false);
   return (
@@ -395,9 +407,6 @@ export function OrderDetail() {
     resource = useResource<Cart>(`/orders/${id}`);
   return (
     <section className="content secondary-page">
-      <Link className="back-link" to="/orders">
-        ← Order history
-      </Link>
       <h1>Order details</h1>
       <LoadState {...resource} retry={resource.refresh}>
         {resource.data && (

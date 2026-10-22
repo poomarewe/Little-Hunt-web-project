@@ -159,3 +159,35 @@ describe('icon navigation', () => {
     expect(search).toHaveBeenCalledOnce();
   });
 });
+
+it.each([
+  ['/products/item', '/home', 'Back to products'],
+  ['/orders/order', '/orders', 'Back to order history'],
+  ['/admin/products/new', '/admin/products', 'Back to manage products'],
+  ['/admin/products/item', '/admin/products', 'Back to manage products'],
+  ['/admin/members/member/orders', '/admin/members', 'Back to manage members'],
+  ['/profile', '/home', 'Back to shop'],
+  ['/cart', '/home', 'Back to shop'],
+])('puts the back arrow before search on %s', (page, destination, label) => {
+  render(
+    <MemoryRouter initialEntries={[page]}>
+      <SiteHeader user={null} cartCount={0} busy={false} onLogout={() => {}} />
+      <LocationProbe />
+    </MemoryRouter>,
+  );
+  const header = screen.getByRole('banner');
+  const back = within(header).getByRole('link', { name: label });
+  expect(back.getAttribute('href')).toBe(destination);
+  expect(back.textContent).toBe('');
+  expect(back.nextElementSibling?.contains(screen.getByRole('searchbox'))).toBe(true);
+  fireEvent.click(back);
+  expect(screen.getByLabelText('route').textContent).toBe(destination);
+});
+it.each(['/home', '/login', '/register'])('does not add a header back arrow on %s', (page) => {
+  render(
+    <MemoryRouter initialEntries={[page]}>
+      <SiteHeader user={null} cartCount={0} busy={false} onLogout={() => {}} />
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole('banner').querySelector('.header-back')).toBeNull();
+});

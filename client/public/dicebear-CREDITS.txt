@@ -1,0 +1,5 @@
+Cameo by DiceBear - CC0 1.0
+https://www.dicebear.com/styles/cameo/
+https://creativecommons.org/publicdomain/zero/1.0/
+Generated locally using @dicebear/core (MIT) and @dicebear/styles.
+Sepia palette: body #a67c52, background #f2e7d6.

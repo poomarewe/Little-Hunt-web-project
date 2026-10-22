@@ -1,3 +1,4 @@
+import { ProfileAvatar } from '../ProfileAvatar';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, json, useAction } from '../api';
@@ -235,131 +236,154 @@ export function Profile() {
   useEffect(() => setName(user?.name || ''), [user?.name]);
   return (
     <section className="content narrow secondary-page profile-page">
-      <p className="eyebrow">YOUR ACCOUNT</p>
-      <h1>Your profile</h1>
-      {user?.role === 'admin' && (
-        <div className="account-actions">
-          <Link className="button secondary" to="/admin/products">
-            <Icon name="store" />
-            Manage products
-          </Link>
-          <Link className="button secondary" to="/admin/members">
-            <Icon name="user" />
-            Manage members
-          </Link>
+      <div className="profile-page-heading">
+        <div>
+          <p className="eyebrow">YOUR ACCOUNT</p>
+          <h1>Your profile</h1>
         </div>
-      )}
-      <div className="panel profile-panel">
-        <div className="profile-summary">
-          {preview || user?.photoUrl ? (
-            <img
-              className="avatar"
-              src={preview || user!.photoUrl!}
-              alt={preview ? 'Profile photo preview' : 'Profile photo'}
-            />
-          ) : (
-            <span className="avatar avatar-placeholder">{user?.name.slice(0, 1)}</span>
-          )}
-          <div>
-            <h2>{user?.name}</h2>
-            {preview && <p className="muted small">Photo preview · Not saved yet</p>}
-            <p className="muted">{user?.email}</p>
-            <span className="count-pill">
-              {user?.role === 'admin' ? 'Administrator' : 'Member'}
-            </span>
-          </div>
-        </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void action.run(async () => {
-              await saveName(name);
-            }, 'Profile saved.');
-          }}
-        >
-          <Notice {...action} />
-          <h2 className="form-section-title">Personal information</h2>
-          <p className="form-section-note">Update the name shown on your account.</p>
-          <label>
-            Name
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              maxLength={100}
-            />
-          </label>
-          <button disabled={action.busy}>{action.busy ? 'Saving…' : 'Save profile'}</button>
-        </form>
-        <hr />
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const form = e.currentTarget;
-            const data = new FormData(form);
-            void photo.run(async () => {
-              try {
-                const uploaded = await api<{ url: string }>('/members/me/photo', {
-                  method: 'POST',
-                  body: data,
-                });
-                updatePhotoUrl(uploaded.url);
-                setPreview('');
-                form.reset();
-              } catch (error) {
-                setPreview('');
-                throw error;
-              }
-            }, 'Photo updated.');
-          }}
-        >
-          <h2 className="form-section-title">Profile photo</h2>
-          <p className="form-section-note">Choose a photo to make your account your own.</p>
-          <Notice {...photo} />
-          <label>
-            Profile photo <span className="muted small">JPEG / PNG / WebP up to 5 MB</span>
-            <input
-              type="file"
-              name="file"
-              accept="image/jpeg,image/png,image/webp"
-              required
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (
-                  file &&
-                  ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) &&
-                  file.size <= 5 * 1024 * 1024
-                )
-                  setPreview(URL.createObjectURL(file));
-                else setPreview('');
-              }}
-            />
-          </label>
-          <button className="secondary" disabled={photo.busy}>
-            Upload photo
-          </button>
-        </form>
       </div>
-      <Notice error={signOut.error} />
-      <section className="danger-zone profile-danger-zone" aria-label="Account session">
-        <div className="danger-zone-copy">
-          <h3>Sign out</h3>
-          <p>End your session on this device. Sign in again to access your account.</p>
+      <div className="profile-dashboard">
+        <aside className="profile-overview">
+          <div className="profile-summary">
+            <ProfileAvatar
+              seed={user?.id || 'little-haunt'}
+              url={preview || user?.photoUrl}
+              preview={!!preview}
+            />
+            <div>
+              <p className="profile-role">{user?.role === 'admin' ? 'Administrator' : 'Member'}</p>
+              <h2>{user?.name}</h2>
+              <p>{user?.email}</p>
+            </div>
+          </div>
+          {preview && <p className="profile-preview-note">Photo preview · Not saved yet</p>}
+          <nav className="profile-account-links" aria-label="Account shortcuts">
+            <a href="#profile-information">
+              Personal information <Icon name="chevron" />
+            </a>
+            <a href="#profile-photo">
+              Profile photo <Icon name="chevron" />
+            </a>
+            <Link to="/orders">
+              Order history <Icon name="arrow" />
+            </Link>
+            {user?.role === 'admin' ? (
+              <>
+                <Link to="/admin/products">
+                  Manage products <Icon name="arrow" />
+                </Link>
+                <Link to="/admin/members">
+                  Manage members <Icon name="arrow" />
+                </Link>
+              </>
+            ) : (
+              <Link to="/cart">
+                Shopping cart <Icon name="arrow" />
+              </Link>
+            )}
+          </nav>
+        </aside>
+        <div className="profile-settings">
+          <div className="panel profile-panel">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void action.run(async () => {
+                  await saveName(name);
+                }, 'Profile saved.');
+              }}
+            >
+              <Notice {...action} />
+              <h2 className="form-section-title" id="profile-information">
+                Personal information
+              </h2>
+              <p className="form-section-note">Update the name shown on your account.</p>
+              <label>
+                Name
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  maxLength={100}
+                />
+              </label>
+              <button disabled={action.busy}>{action.busy ? 'Saving…' : 'Save profile'}</button>
+            </form>
+            <hr />
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const data = new FormData(form);
+                void photo.run(async () => {
+                  try {
+                    const uploaded = await api<{ url: string }>('/members/me/photo', {
+                      method: 'POST',
+                      body: data,
+                    });
+                    updatePhotoUrl(uploaded.url);
+                    setPreview('');
+                    form.reset();
+                  } catch (error) {
+                    setPreview('');
+                    throw error;
+                  }
+                }, 'Photo updated.');
+              }}
+            >
+              <h2 className="form-section-title" id="profile-photo">
+                Profile photo
+              </h2>
+              <p className="form-section-note">
+                Upload your own photo, or keep your sepia Cameo avatar.
+              </p>
+              <Notice {...photo} />
+              <label>
+                Profile photo <span className="muted small">JPEG / PNG / WebP up to 5 MB</span>
+                <input
+                  type="file"
+                  name="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  required
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (
+                      file &&
+                      ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) &&
+                      file.size <= 5 * 1024 * 1024
+                    )
+                      setPreview(URL.createObjectURL(file));
+                    else setPreview('');
+                  }}
+                />
+              </label>
+              <button className="secondary" disabled={photo.busy}>
+                Upload photo
+              </button>
+            </form>
+          </div>
+          <Notice error={signOut.error} />
+          <section className="danger-zone profile-danger-zone" aria-label="Account session">
+            <div className="danger-zone-copy">
+              <h3>Sign out</h3>
+              <p>End your session on this device. Sign in again to access your account.</p>
+            </div>
+            <button
+              className="danger"
+              disabled={signOut.busy}
+              onClick={() =>
+                void signOut.run(async () => {
+                  await logout();
+                  navigate('/home');
+                })
+              }
+            >
+              <Icon name="logout" />
+              Sign out
+            </button>
+          </section>
         </div>
-        <button
-          className="danger"
-          disabled={signOut.busy}
-          onClick={() =>
-            void signOut.run(async () => {
-              await logout();
-              navigate('/home');
-            })
-          }
-        >
-          <Icon name="logout" />
-          Sign out
-        </button>
-      </section>
+      </div>
     </section>
   );
 }

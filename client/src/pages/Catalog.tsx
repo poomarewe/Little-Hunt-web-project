@@ -128,7 +128,6 @@ export function ProductDetail() {
   const product = resource.data;
   return (
     <section className="content product-detail-page">
-      <Link className="back-link" to="/home"><Icon name="arrowLeft" /> All products</Link>
       <LoadState {...resource} retry={resource.refresh}>
         {product && (
           <div className="detail-grid">
@@ -136,7 +135,10 @@ export function ProductDetail() {
               <div className="detail-image">
                 <ProductImage url={product.imageUrl} name={product.name} />
               </div>
-              <div className="detail-image-caption"><span>{product.brandName}</span><span>01 / 01</span></div>
+              <div className="detail-image-caption">
+                <span>{product.brandName}</span>
+                <span>01 / 01</span>
+              </div>
             </div>
             <div className="detail-copy">
               <p className="detail-kicker">{product.typeName}</p>
@@ -145,31 +147,113 @@ export function ProductDetail() {
               <p className="detail-currency">Price in Thai baht · THB</p>
               <Notice {...action} />
               {session.user?.role === 'admin' ? (
-                <Link className="button detail-purchase" to={`/admin/products/${id}`}>Edit product</Link>
+                <Link className="button detail-purchase" to={`/admin/products/${id}`}>
+                  Edit product
+                </Link>
               ) : (
                 <div className="buy-actions">
                   <label htmlFor="product-quantity">Quantity</label>
                   <div className="detail-quantity">
-                    <button type="button" className="secondary" aria-label="Decrease quantity" disabled={action.busy || quantity <= 1} onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
-                    <input id="product-quantity" type="number" min="1" max="999" value={quantity} disabled={action.busy} onChange={(e) => setQuantity(Number(e.target.value))} />
-                    <button type="button" className="secondary" aria-label="Increase quantity" disabled={action.busy || quantity >= 999} onClick={() => setQuantity(Math.min(999, quantity + 1))}>+</button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      aria-label="Decrease quantity"
+                      disabled={action.busy || quantity <= 1}
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    >
+                      −
+                    </button>
+                    <input
+                      id="product-quantity"
+                      type="number"
+                      min="1"
+                      max="999"
+                      value={quantity}
+                      disabled={action.busy}
+                      onChange={(e) => setQuantity(Number(e.target.value))}
+                    />
+                    <button
+                      type="button"
+                      className="secondary"
+                      aria-label="Increase quantity"
+                      disabled={action.busy || quantity >= 999}
+                      onClick={() => setQuantity(Math.min(999, quantity + 1))}
+                    >
+                      +
+                    </button>
                   </div>
-                  <button className="detail-purchase" disabled={session.loading || action.busy || !Number.isInteger(quantity) || quantity < 1 || quantity > 999}
+                  <button
+                    className="detail-purchase"
+                    disabled={
+                      session.loading ||
+                      action.busy ||
+                      !Number.isInteger(quantity) ||
+                      quantity < 1 ||
+                      quantity > 999
+                    }
                     onClick={() => {
-                      if (!session.user) { navigate('/login'); return; }
-                      void action.run(async () => { await session.addToCart(id!, quantity); }, 'Added to cart.');
-                    }}>
-                    <Icon name="bag" />{action.busy ? 'Adding…' : 'Add to cart'}
+                      if (!session.user) {
+                        navigate('/login');
+                        return;
+                      }
+                      void action.run(async () => {
+                        await session.addToCart(id!, quantity);
+                      }, 'Added to cart.');
+                    }}
+                  >
+                    <Icon name="bag" />
+                    {action.busy ? 'Adding…' : 'Add to cart'}
                   </button>
                 </div>
               )}
-              <div className="detail-service"><Icon name="bag" /><p>Review your items and total in your cart before placing an order.</p></div>
-              <div className="detail-accordions">
-                <details open><summary>Product description<Icon name="plus" /></summary><div className="detail-accordion-body description-text">{product.description || 'No description available.'}</div></details>
-                <details><summary>Product details<Icon name="plus" /></summary><dl className="detail-accordion-body detail-specs"><div><dt>Brand</dt><dd>{product.brandName}</dd></div><div><dt>Category</dt><dd>{product.typeName}</dd></div><div><dt>SKU</dt><dd>{product.sku}</dd></div></dl></details>
-                <details><summary>Ordering<Icon name="plus" /></summary><p className="detail-accordion-body">Choose a quantity and add this item to your cart. Sign in to review your cart and confirm your order. You can track your order from the Orders page.</p></details>
+              <div className="detail-service">
+                <Icon name="bag" />
+                <p>Review your items and total in your cart before placing an order.</p>
               </div>
-              <Link className="detail-continue" to="/home">Explore more products <Icon name="arrow" /></Link>
+              <div className="detail-accordions">
+                <details open>
+                  <summary>
+                    Product description
+                    <Icon name="plus" />
+                  </summary>
+                  <div className="detail-accordion-body description-text">
+                    {product.description || 'No description available.'}
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    Product details
+                    <Icon name="plus" />
+                  </summary>
+                  <dl className="detail-accordion-body detail-specs">
+                    <div>
+                      <dt>Brand</dt>
+                      <dd>{product.brandName}</dd>
+                    </div>
+                    <div>
+                      <dt>Category</dt>
+                      <dd>{product.typeName}</dd>
+                    </div>
+                    <div>
+                      <dt>SKU</dt>
+                      <dd>{product.sku}</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary>
+                    Ordering
+                    <Icon name="plus" />
+                  </summary>
+                  <p className="detail-accordion-body">
+                    Choose a quantity and add this item to your cart. Sign in to review your cart
+                    and confirm your order. You can track your order from the Orders page.
+                  </p>
+                </details>
+              </div>
+              <Link className="detail-continue" to="/home">
+                Explore more products <Icon name="arrow" />
+              </Link>
             </div>
           </div>
         )}

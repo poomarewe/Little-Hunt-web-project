@@ -20,6 +20,19 @@ export function SiteHeader({
   const [headerQuery, setHeaderQuery] = useState('');
   const isHome = location.pathname === '/home';
   const searchActive = isHome && location.hash === '#search';
+  const path = location.pathname;
+  const back = /^\/products\/[^/]+$/.test(path)
+    ? { to: '/home', label: 'Back to products' }
+    : /^\/orders\/[^/]+$/.test(path)
+      ? { to: '/orders', label: 'Back to order history' }
+      : /^\/admin\/products\/[^/]+$/.test(path)
+        ? { to: '/admin/products', label: 'Back to manage products' }
+        : /^\/admin\/members\/[^/]+\/orders$/.test(path)
+          ? { to: '/admin/members', label: 'Back to manage members' }
+          : ['/cart', '/profile'].includes(path)
+            ? { to: '/home', label: 'Back to shop' }
+            : null;
+
   function railLink(to: string, label: string, icon: IconName, active = false, badge = 0) {
     return (
       <Link
@@ -30,7 +43,9 @@ export function SiteHeader({
         aria-current={active ? 'page' : undefined}
       >
         <Icon name={icon} />
-        <span className="rail-label" aria-hidden="true">{label}</span>
+        <span className="rail-label" aria-hidden="true">
+          {label}
+        </span>
         {badge > 0 && <span className="rail-badge">{badge > 99 ? '99+' : badge}</span>}
       </Link>
     );
@@ -40,7 +55,9 @@ export function SiteHeader({
       <aside className="navigation-rail">
         <Link className="rail-logo" to="/home" aria-label="little haunt Home" title="little haunt">
           <Icon name="leaf" />
-          <span className="rail-label" aria-hidden="true">little haunt</span>
+          <span className="rail-label" aria-hidden="true">
+            little haunt
+          </span>
         </Link>
         <nav className="rail-main" aria-label="Main navigation">
           {railLink('/home', 'Shop all', 'store', isHome && !searchActive)}
@@ -60,6 +77,12 @@ export function SiteHeader({
                 'store',
                 location.pathname.startsWith('/admin/products') &&
                   !location.pathname.endsWith('/new'),
+              )}
+              {railLink(
+                '/admin/members',
+                'Manage members',
+                'user',
+                location.pathname.startsWith('/admin/members'),
               )}
               {railLink(
                 '/admin/products/new',
@@ -97,6 +120,11 @@ export function SiteHeader({
             little haunt<span className="logo-caption">Little joys, every day</span>
           </span>
         </Link>
+        {back && (
+          <Link className="header-back" to={back.to} aria-label={back.label} title={back.label}>
+            <Icon name="arrowLeft" />
+          </Link>
+        )}
         <div id="header-search-slot" className="header-search-slot">
           {!isHome && (
             <CatalogSearch
