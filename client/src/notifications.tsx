@@ -18,6 +18,11 @@ type Toast = {
 };
 type Notify = (kind: Toast['kind'], message: string, eventId?: string) => void;
 const Notifications = createContext<Notify | null>(null);
+export function useNotify() {
+  const notify = useContext(Notifications);
+  if (!notify) throw new Error('Notifications require NotificationProvider');
+  return notify;
+}
 const duration = 5000;
 let nextId = 0;
 

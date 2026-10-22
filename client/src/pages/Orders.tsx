@@ -8,15 +8,23 @@ import { LoadState, Notice, ProductImage } from '../components';
 import { useSession } from '../session';
 
 export function CartPage() {
-  const resource = useResource<Cart>('/cart'),
+  const session = useSession();
+  const serverResource = useResource<Cart>(session.cartSyncing ? null : '/cart');
+  const displayedCart = session.cartSyncing
+    ? session.cartSnapshot
+    : serverResource.data || session.cartSnapshot;
+  const resource = {
+      ...serverResource,
+      data: displayedCart,
+      loading: serverResource.loading && !displayedCart,
+    },
     action = useAction(),
     checkout = useAction(),
-    session = useSession(),
     navigate = useNavigate();
   const { confirm, confirmationDialog } = useConfirmation();
   const pendingMutation = useRef(false);
   function mutate(work: () => Promise<unknown>, change: (cart: Cart) => Cart) {
-    if (pendingMutation.current || checkout.busy || !resource.data) return;
+    if (pendingMutation.current || checkout.busy || session.cartSyncing || !resource.data) return;
     pendingMutation.current = true;
     const before = resource.data;
     const next = change(before);
@@ -94,7 +102,12 @@ export function CartPage() {
                         <div className="quantity">
                           <button
                             aria-label={`Decrease quantity ${item.name}`}
-                            disabled={action.busy || checkout.busy || item.quantity <= 1}
+                            disabled={
+                              action.busy ||
+                              checkout.busy ||
+                              session.cartSyncing ||
+                              item.quantity <= 1
+                            }
                             onClick={() =>
                               mutate(
                                 () =>
@@ -111,7 +124,12 @@ export function CartPage() {
                           <span>{item.quantity}</span>
                           <button
                             aria-label={`Increase quantity ${item.name}`}
-                            disabled={action.busy || checkout.busy || item.quantity >= 999}
+                            disabled={
+                              action.busy ||
+                              checkout.busy ||
+                              session.cartSyncing ||
+                              item.quantity >= 999
+                            }
                             onClick={() =>
                               mutate(
                                 () =>
@@ -131,7 +149,7 @@ export function CartPage() {
                         <strong>{money(item.subtotal)}</strong>
                         <button
                           className="text-button danger"
-                          disabled={action.busy || checkout.busy}
+                          disabled={action.busy || checkout.busy || session.cartSyncing}
                           onClick={() =>
                             mutate(
                               () => api(`/cart/items/${item.productId}`, json('DELETE')),
@@ -151,7 +169,7 @@ export function CartPage() {
                     </div>
                     <button
                       className="danger"
-                      disabled={action.busy || checkout.busy}
+                      disabled={action.busy || checkout.busy || session.cartSyncing}
                       onClick={async () => {
                         if (
                           await confirm({
@@ -184,7 +202,9 @@ export function CartPage() {
                     Confirm to place your order. No online payment will be collected.
                   </p>
                   <button
-                    disabled={action.busy || checkout.busy}
+                    disabled={
+                      action.busy || checkout.busy || session.cartSyncing || !resource.data.id
+                    }
                     onClick={async () => {
                       const cart = resource.data!;
                       if (

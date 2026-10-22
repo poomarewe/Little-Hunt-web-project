@@ -22,7 +22,7 @@ Configure these in Vercel for the environments that should connect to this datab
 | `DATABASE_URL` | Supabase transaction-pooler URI (port 6543), with verified TLS |
 | `JWT_SECRET` | Private, stable secret of at least 32 characters |
 | `SUPABASE_URL` | The existing project's HTTPS URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Backend-only service-role key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Backend-only Supabase secret key (`sb_secret_...`) or legacy `service_role` key |
 | `SUPABASE_STORAGE_BUCKET` | The private bucket you created |
 | `FRONTEND_ORIGINS` | Exact HTTPS origin(s) allowed to make writes, comma-separated if needed |
 
@@ -51,6 +51,8 @@ npm run images:migrate -w server -- --apply
 The copy preserves filenames/URLs, skips existing objects, and does not delete local files or change database records. Run this before relying on existing custom photos on the deployed site. If a referenced custom image is missing, the UI uses its existing fallback. Never use `/tmp` as permanent image storage.
 
 The frontend accepts up to **4 MB on Vercel** to stay below the platform request-body ceiling. Local development retains 5 MB. API image decoding/normalization remains enforced on the server.
+
+For the upload setup, open Supabase **Storage → New bucket**, name it `shop-images` (or your chosen bucket name), leave it private, allow `image/webp`, and set the bucket file limit to 5 MB. In Vercel Production environment variables, set `SUPABASE_URL` to the project's HTTPS URL, `SUPABASE_SERVICE_ROLE_KEY` to a backend secret key from **Settings → API Keys** (or the legacy service-role key), and `SUPABASE_STORAGE_BUCKET` to the exact bucket name. Save all three, then redeploy once. Never use the publishable/anon key for this server storage client or put the secret under a `VITE_*` name. The server handles storage authorization; no public upload policy is needed.
 
 ## Local verification
 

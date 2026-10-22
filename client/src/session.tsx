@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { Member, Cart } from './types';
+import type { Member, Cart, Product } from './types';
 import { api, ApiError, json } from './api';
 interface Session {
   user: Member | null;
@@ -18,7 +18,9 @@ interface Session {
   refreshCart: () => Promise<void>;
   logout: () => Promise<void>;
   adjustCartCount: (delta: number) => void;
-  addToCart: (productId: string, quantity: number) => Promise<void>;
+  addToCart: (productId: string, quantity: number, product?: Product) => Promise<void>;
+  cartSnapshot: Cart | null;
+  cartSyncing: boolean;
   acceptUser: (member: Member) => void;
   saveName: (name: string) => Promise<void>;
   updatePhotoUrl: (url: string) => void;
@@ -30,6 +32,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [loading, setLoading] = useState(true),
     [error, setError] = useState(''),
     [cartCount, setCartCount] = useState(0);
+  const [cartSnapshot, setCartSnapshot] = useState<Cart | null>(null);
+  const [cartSyncing, setCartSyncing] = useState(false);
   const cartVersion = useRef(0);
   const sessionVersion = useRef(0);
   const userRequest = useRef(0);
@@ -59,6 +63,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         pendingAdds.current = 0;
         setUser(null);
         setCartCount(0);
+        setCartSnapshot(null);
+        setCartSyncing(false);
         cartVersion.current++;
       } else setError(e instanceof Error ? e.message : 'Unable to connect. Please try again.');
     } finally {
@@ -74,7 +80,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const version = ++cartVersion.current;
     try {
       const cart = await api<Cart>('/cart');
-      if (version === cartVersion.current && pendingAdds.current === 0) setCartCount(cart.quantity);
+      if (version === cartVersion.current && pendingAdds.current === 0) {
+        setCartCount(cart.quantity);
+        if (Array.isArray(cart.items)) setCartSnapshot(cart);
+      }
     } catch {
       /* Keep the last known badge on temporary connection failures. */
     }
@@ -84,6 +93,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     sessionVersion.current++;
     pendingAdds.current = 0;
     setCartCount(0);
+    setCartSnapshot(null);
+    setCartSyncing(false);
     cartVersion.current++;
     setUser(member);
     setError('');
@@ -116,20 +127,62 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       pendingName.current = false;
     }
   }
-  async function addToCart(productId: string, quantity: number) {
+  function changeSnapshot(productId: string, delta: number, product?: Product) {
+    setCartSnapshot((current) => {
+      const cart = current || { id: null, status: 'draft', items: [], quantity: 0, total: '0.00' };
+      const exists = cart.items.some((item) => item.productId === productId);
+      const items = cart.items.flatMap((item) => {
+        if (item.productId !== productId) return [item];
+        const next = item.quantity + delta;
+        return next > 0
+          ? [{ ...item, quantity: next, subtotal: (Number(item.price) * next).toFixed(2) }]
+          : [];
+      });
+      if (!exists && delta > 0 && product)
+        items.push({
+          productId,
+          quantity: delta,
+          name: product.name,
+          price: product.price,
+          subtotal: (Number(product.price) * delta).toFixed(2),
+          imageUrl: product.imageUrl,
+        });
+      return {
+        ...cart,
+        items,
+        quantity: items.reduce((sum, item) => sum + item.quantity, 0),
+        total: items.reduce((sum, item) => sum + Number(item.subtotal), 0).toFixed(2),
+      };
+    });
+  }
+  async function addToCart(productId: string, quantity: number, product?: Product) {
     if (user?.role !== 'member') throw new Error('Please sign in with a member account.');
     const version = sessionVersion.current;
     pendingAdds.current++;
+    setCartSyncing(true);
     adjustCartCount(quantity);
+    changeSnapshot(productId, quantity, product);
     try {
-      await api('/cart/items', json('POST', { productId, quantity }));
+      const saved = await api<Cart>('/cart/items', {
+        ...json('POST', { productId, quantity }),
+        keepalive: true,
+      });
+      if (version === sessionVersion.current && saved?.id)
+        setCartSnapshot((current) => (current ? { ...current, id: saved.id } : current));
     } catch (error) {
-      if (version === sessionVersion.current) adjustCartCount(-quantity);
+      if (version !== sessionVersion.current) return;
+      adjustCartCount(-quantity);
+      changeSnapshot(productId, -quantity);
       throw error;
     } finally {
       if (version === sessionVersion.current) {
         pendingAdds.current--;
-        if (pendingAdds.current === 0) void refreshCart();
+        if (pendingAdds.current === 0) {
+          void refreshCart().finally(() => {
+            if (version === sessionVersion.current && pendingAdds.current === 0)
+              setCartSyncing(false);
+          });
+        }
       }
     }
   }
@@ -156,6 +209,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     cartVersion.current++;
     setUser(null);
     setCartCount(0);
+    setCartSnapshot(null);
+    setCartSyncing(false);
   }
   return (
     <Context.Provider
@@ -169,6 +224,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         logout,
         adjustCartCount,
         addToCart,
+        cartSnapshot,
+        cartSyncing,
         acceptUser,
         saveName,
         updatePhotoUrl,

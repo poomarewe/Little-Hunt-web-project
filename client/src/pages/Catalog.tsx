@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import CatalogSearch from '../CatalogSearch';
 import { useProductFeed } from '../catalog-feed';
-import { api, json, money, useAction, useResource } from '../api';
+import { money, useResource } from '../api';
+import { useInstantCartAdd } from '../cart-add';
 import { LoadState, Notice, ProductCard, ProductImage, GallerySkeleton } from '../components';
 import type { Product, Lookup } from '../types';
 import { useSession } from '../session';
@@ -121,8 +122,8 @@ export function ProductDetail() {
   const { id } = useParams(),
     resource = useResource<Product>(`/products/${id}`),
     session = useSession(),
-    action = useAction(),
     navigate = useNavigate();
+  const add = useInstantCartAdd();
   const [quantity, setQuantity] = useState(1);
   useEffect(() => setQuantity(1), [id]);
   const product = resource.data;
@@ -145,7 +146,6 @@ export function ProductDetail() {
               <h1>{product.name}</h1>
               <p className="price">{money(product.price)}</p>
               <p className="detail-currency">Price in Thai baht · THB</p>
-              <Notice {...action} />
               {session.user?.role === 'admin' ? (
                 <Link className="button detail-purchase" to={`/admin/products/${id}`}>
                   Edit product
@@ -158,7 +158,7 @@ export function ProductDetail() {
                       type="button"
                       className="secondary"
                       aria-label="Decrease quantity"
-                      disabled={action.busy || quantity <= 1}
+                      disabled={quantity <= 1}
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     >
                       −
@@ -169,14 +169,13 @@ export function ProductDetail() {
                       min="1"
                       max="999"
                       value={quantity}
-                      disabled={action.busy}
                       onChange={(e) => setQuantity(Number(e.target.value))}
                     />
                     <button
                       type="button"
                       className="secondary"
                       aria-label="Increase quantity"
-                      disabled={action.busy || quantity >= 999}
+                      disabled={quantity >= 999}
                       onClick={() => setQuantity(Math.min(999, quantity + 1))}
                     >
                       +
@@ -186,7 +185,6 @@ export function ProductDetail() {
                     className="detail-purchase"
                     disabled={
                       session.loading ||
-                      action.busy ||
                       !Number.isInteger(quantity) ||
                       quantity < 1 ||
                       quantity > 999
@@ -196,13 +194,11 @@ export function ProductDetail() {
                         navigate('/login');
                         return;
                       }
-                      void action.run(async () => {
-                        await session.addToCart(id!, quantity);
-                      }, 'Added to cart.');
+                      add(product, quantity);
                     }}
                   >
                     <Icon name="bag" />
-                    {action.busy ? 'Adding…' : 'Add to cart'}
+                    Add to cart
                   </button>
                 </div>
               )}

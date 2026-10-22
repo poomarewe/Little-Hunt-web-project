@@ -1,7 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Product } from './types';
-import { money, prefetchResource, useAction } from './api';
+import { money, prefetchResource } from './api';
+import { useInstantCartAdd } from './cart-add';
 import { useSession } from './session';
 import { Icon } from './design';
 export { Notice } from './notifications';
@@ -71,23 +72,15 @@ export function ProductImage({
 }
 export function ProductCard({ product }: { product: Product }) {
   const session = useSession();
-  const action = useAction();
+  const add = useInstantCartAdd();
   const navigate = useNavigate();
-  const pending = useRef(false);
   function quickAdd() {
-    if (pending.current || session.loading) return;
+    if (session.loading) return;
     if (!session.user) {
       navigate('/login');
       return;
     }
-    pending.current = true;
-    void action
-      .run(async () => {
-        await session.addToCart(product.id, 1);
-      }, 'Added to cart.')
-      .finally(() => {
-        pending.current = false;
-      });
+    add(product, 1);
   }
   return (
     <article className="product-card">
@@ -114,15 +107,13 @@ export function ProductCard({ product }: { product: Product }) {
           type="button"
           className="product-quick-add"
           onClick={quickAdd}
-          disabled={action.busy || session.loading}
+          disabled={session.loading}
           aria-label={`Add to cart ${product.name}`}
-          aria-busy={action.busy}
         >
           <Icon name="bag" />
-          <span>{action.busy ? 'Adding…' : 'Add to cart'}</span>
+          <span>Add to cart</span>
         </button>
       )}
-      <Notice {...action} />
     </article>
   );
 }
