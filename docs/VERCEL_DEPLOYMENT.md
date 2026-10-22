@@ -19,7 +19,7 @@ Configure these in Vercel for the environments that should connect to this datab
 
 | Variable | Value |
 | --- | --- |
-| `DATABASE_URL` | Existing PostgreSQL session-pooler URI, with verified TLS |
+| `DATABASE_URL` | Supabase transaction-pooler URI (port 6543), with verified TLS |
 | `JWT_SECRET` | Private, stable secret of at least 32 characters |
 | `SUPABASE_URL` | The existing project's HTTPS URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Backend-only service-role key |
@@ -27,6 +27,8 @@ Configure these in Vercel for the environments that should connect to this datab
 | `FRONTEND_ORIGINS` | Exact HTTPS origin(s) allowed to make writes, comma-separated if needed |
 
 Vercel supplies `NODE_ENV=production` and `VERCEL=1`; do not create a binding URL variable manually. Scope live database/storage credentials deliberately: preview deployments that share them can modify the same records. A separate preview database and bucket provide isolation.
+
+Use **Transaction pooler** from Supabase's Connect dialog for Vercel. Session pooling reserves a database connection for each connected client and can exhaust the session connection limit across warm deployments. Application transactions use a checked-out `pg` client, and the app does not use named prepared statements or session-level features, so transaction pooling supports its queries. On Vercel each process opens at most one connection, closes idle connections after five seconds, rotates connections after sixty seconds, and registers `attachDatabasePool` so idle connections are cleaned up before suspension. Local development keeps its five-connection pool; local migration tools can retain the session URI.
 
 The code trusts one proxy hop only on Vercel so HTTPS same-origin checks and Secure cookies work. No broad CORS policy is added. Existing local development keeps its filesystem upload behavior when no Storage variables are set.
 

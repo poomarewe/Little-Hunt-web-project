@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
+import { attachDatabasePool } from '@vercel/functions';
 import { env } from '../config/env.js';
 
 export function createDatabasePool(connectionString = env.databaseUrl) {
@@ -10,9 +11,10 @@ export function createDatabasePool(connectionString = env.databaseUrl) {
     for (const key of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) url.searchParams.delete(key);
   const pool = new pg.Pool({
     connectionString: url.toString(),
-    max: 5,
+    max: env.serverless ? 1 : 5,
     connectionTimeoutMillis: 5000,
-    idleTimeoutMillis: 30000,
+    idleTimeoutMillis: env.serverless ? 5000 : 30000,
+    ...(env.serverless ? { maxLifetimeSeconds: 60 } : {}),
     query_timeout: 5000,
     statement_timeout: 5000,
     ...(env.databaseCaPath
@@ -20,5 +22,6 @@ export function createDatabasePool(connectionString = env.databaseUrl) {
       : {}),
   });
   pool.on('error', () => console.error('An idle database connection failed.'));
+  if (env.serverless) attachDatabasePool(pool);
   return pool;
 }
