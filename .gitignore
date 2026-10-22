@@ -36,3 +36,6 @@ Thumbs.db
 !/docs/screenshots/refreshed-login.png
 !/docs/screenshots/order-history-cards.png
 /client/*preview.html
+
+# Vercel local project metadata and downloaded environment files
+.vercel/

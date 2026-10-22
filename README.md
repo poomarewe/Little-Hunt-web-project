@@ -57,9 +57,13 @@ npm run build
 
 Tests use a disposable PostgreSQL engine and temporary upload folders; they do not require production database credentials. GitHub Actions runs these checks on pushes and pull requests.
 
+## Vercel deployment
+
+The root `vercel.json` configures one Services project for the Vite frontend and Express API. See [the deployment guide](docs/VERCEL_DEPLOYMENT.md) for routing, Supabase Storage setup, private environment variables, existing-photo migration, and local `vercel dev -L` checks. Service names and public paths are pending owner confirmation.
+
 ## Production
 
-`npm start` runs the built Express API. Serve `client/dist` with a React-route fallback to `index.html`, and forward `/api` to Express on the same origin. The Vite development proxy is not a production server. Configure HTTPS, `NODE_ENV=production`, allowed origins, reverse-proxy trust, database backups, and a durable `UPLOAD_DIR`. Uploads are stored on the server filesystem.
+`npm start` runs the built Express API. Serve `client/dist` with a React-route fallback to `index.html`, and forward `/api` to Express on the same origin. The Vite development proxy is not a production server. Configure HTTPS, `NODE_ENV=production`, allowed origins, reverse-proxy trust, database backups, and a durable `UPLOAD_DIR`. Local development stores uploads on the filesystem; Vercel uses the configured private Supabase Storage bucket.
 
 GitHub hosts this source repository; uploading it does **not** deploy the Express/PostgreSQL application. GitHub Pages alone cannot run the backend.
 

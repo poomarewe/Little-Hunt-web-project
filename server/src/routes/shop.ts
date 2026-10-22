@@ -1,3 +1,4 @@
+import type { ImageStorage } from '../services/image-storage.js';
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
@@ -30,6 +31,8 @@ export interface ShopOptions {
   db: Database;
   secret: string;
   uploadDir: string;
+  imageStorage?: ImageStorage;
+  trustProxy?: boolean;
   production?: boolean;
   allowedOrigins?: string[];
   rateLimit?: boolean;
@@ -97,7 +100,7 @@ export function shopRoutes(options: ShopOptions) {
     res.json(result.rows[0]);
   });
   router.post('/members/me/photo', auth, receiveImage, async (req, res) => {
-    const url = await saveImage(req.file, options.uploadDir);
+    const url = await saveImage(req.file, options.uploadDir, options.imageStorage);
     await db.query('UPDATE members SET photo_url=$1 WHERE id=$2', [url, req.member!.id]);
     res.json({ url });
   });
@@ -125,7 +128,7 @@ export function shopRoutes(options: ShopOptions) {
   router.post('/products/:id/image', auth, adminOnly, receiveImage, async (req, res) => {
     const id = uuid.parse(req.params.id);
     await product(db, id);
-    const url = await saveImage(req.file, options.uploadDir);
+    const url = await saveImage(req.file, options.uploadDir, options.imageStorage);
     await db.query('UPDATE products SET image_url=$1,updated_at=now() WHERE id=$2', [url, id]);
     res.json({ url });
   });

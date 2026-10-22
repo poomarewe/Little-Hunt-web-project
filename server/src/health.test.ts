@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
-import { createApp } from './app.js';
+import { createApp } from './create-app.js';
 import { createDatabaseCheck } from './services/health.js';
 import { createDatabasePool } from './db/pool.js';
 

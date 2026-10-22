@@ -1,3 +1,4 @@
+import { imageLimitMB, imageLimitBytes } from './upload-limits';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, json, useAction } from './api';
@@ -325,9 +326,9 @@ export function AdminProductForm({
                   if (!selected) return;
                   if (
                     !['image/jpeg', 'image/png', 'image/webp'].includes(selected.type) ||
-                    selected.size > 5 * 1024 * 1024
+                    selected.size > imageLimitBytes
                   ) {
-                    setFileError('Choose a JPEG, PNG or WebP image up to 5 MB.');
+                    setFileError(`Choose a JPEG, PNG or WebP image up to ${imageLimitMB} MB.`);
                     e.target.value = '';
                     return;
                   }
@@ -339,7 +340,7 @@ export function AdminProductForm({
               />
             </label>
             <p id="product-photo-help" className={fileError ? 'admin-field-error' : 'muted small'}>
-              {fileError || 'JPEG, PNG or WebP · Up to 5 MB. Optional.'}
+              {fileError || `JPEG, PNG or WebP · Up to ${imageLimitMB} MB. Optional.`}
             </p>
             {file && (
               <button

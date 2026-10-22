@@ -1,0 +1,76 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/home",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/products/:path*",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/cart",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/orders/:path*",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/profile",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/login",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/register",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/admin/:path*",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "src/app.ts",
+      "buildCommand": "npm run build",
+      "functions": {
+        "src/app.ts": {
+          "includeFiles": "{seed-assets/**,node_modules/swagger-ui-dist/**,../node_modules/swagger-ui-dist/**}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
+  ]
+}

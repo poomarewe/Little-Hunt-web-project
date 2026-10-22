@@ -1,3 +1,4 @@
+import { imageLimitMB, imageLimitBytes } from '../upload-limits';
 import { ProfileAvatar } from '../ProfileAvatar';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -339,7 +340,8 @@ export function Profile() {
               </p>
               <Notice {...photo} />
               <label>
-                Profile photo <span className="muted small">JPEG / PNG / WebP up to 5 MB</span>
+                Profile photo{' '}
+                <span className="muted small">JPEG / PNG / WebP up to {imageLimitMB} MB</span>
                 <input
                   type="file"
                   name="file"
@@ -350,7 +352,7 @@ export function Profile() {
                     if (
                       file &&
                       ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) &&
-                      file.size <= 5 * 1024 * 1024
+                      file.size <= imageLimitBytes
                     )
                       setPreview(URL.createObjectURL(file));
                     else setPreview('');

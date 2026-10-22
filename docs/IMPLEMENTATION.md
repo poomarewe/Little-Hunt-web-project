@@ -20,4 +20,4 @@ The seed reads 50 optimized demo photos and metadata from `server/seed-assets`, 
 
 ## Boundaries
 
-Photos are filesystem uploads, not Supabase Storage. No payment, shipping, inventory, password recovery, or email verification is implemented. Tests use PGlite; they do not replace production PostgreSQL/network testing.
+Local uploads use the filesystem. Vercel uses an optional private Supabase Storage adapter, while image URLs stay under `/api/uploads`. See `VERCEL_DEPLOYMENT.md` for configuration and migration. No payment, shipping, inventory, password recovery, or email verification is implemented. Tests use PGlite; they do not replace production PostgreSQL/network testing.
