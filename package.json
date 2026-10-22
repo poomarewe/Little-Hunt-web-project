@@ -1,6 +1,7 @@
 {
   "name": "web-projecty",
   "private": true,
+  "type": "module",
   "workspaces": [
     "client",
     "server"
