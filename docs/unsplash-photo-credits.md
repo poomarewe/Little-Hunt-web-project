@@ -1,0 +1,54 @@
+# Product photo credits
+
+Selected from [Unsplash free product mockups](https://unsplash.com/s/photos/product-mockup?license=free). [Unsplash License](https://unsplash.com/license).
+
+- unsplash-01.webp: Beige tote bag — [Kelly Sikkema](https://unsplash.com/@kellysikkema), [photo](https://unsplash.com/photos/1Pgq9ZpIatI).
+- unsplash-02.webp: White skincare bottle — [Sincerely Media](https://unsplash.com/@sincerelymedia), [photo](https://unsplash.com/photos/LtGwgq7r_mc).
+- unsplash-03.webp: Black jar with white label — [NutraSeller Manufacturing](https://unsplash.com/@nutraseller), [photo](https://unsplash.com/photos/OaCmHesHp8M).
+- unsplash-04.webp: Yellow and white packaging — [Isaac Del Toro](https://unsplash.com/@isaacmdt), [photo](https://unsplash.com/photos/ZsI0Kri5tgE).
+- unsplash-05.webp: Body wash on a pedestal — [mansi yadav](https://unsplash.com/@mansiyadav0308), [photo](https://unsplash.com/photos/_OX_-FCnxp0).
+- unsplash-06.webp: Cream tube mockup — [Point Normal](https://unsplash.com/@normals), [photo](https://unsplash.com/photos/Xp0bTCLD07k).
+- unsplash-07.webp: White T-shirt — [Avtar Singh](https://unsplash.com/@avtar9w), [photo](https://unsplash.com/photos/8ACmRoleM24).
+- unsplash-08.webp: Lotion tube on fabric — [Mathilde Langevin](https://unsplash.com/@mathildelangevin), [photo](https://unsplash.com/photos/p3O5f4u95Lo).
+- unsplash-09.webp: black and white calvin klein sports bottle — [Ryan Hoffman](https://unsplash.com/@ryanhoffman007), [photo](https://unsplash.com/photos/black-and-white-calvin-klein-sports-bottle-Kf6UgCx5mb8).
+- unsplash-10.webp: a group of different types of skin care products — [Point Normal](https://unsplash.com/@normals), [photo](https://unsplash.com/photos/a-group-of-different-types-of-skin-care-products-51ZI5SmXIjY).
+- unsplash-11.webp: Hands holding a blank tablet with a stylus — [Lorin Both](https://unsplash.com/@lorinboth), [photo](https://unsplash.com/photos/hands-holding-a-blank-tablet-with-a-stylus-s2t9mzD88Go).
+- unsplash-12.webp: a bottle of perfume sitting on top of a stand — [Ubaid E. Alyafizi](https://unsplash.com/@thehalaldesign), [photo](https://unsplash.com/photos/a-bottle-of-perfume-sitting-on-top-of-a-stand-_3i9GiOc6i0).
+- unsplash-13.webp: a white box on a white surface — [personalgraphic.com](https://unsplash.com/@personal_graphic), [photo](https://unsplash.com/photos/a-white-box-on-a-white-surface-MlFFBpO6KIo).
+- unsplash-14.webp: a bottle of liquid with a dropper on a yellow background — [Point Normal](https://unsplash.com/@normals), [photo](https://unsplash.com/photos/a-bottle-of-liquid-with-a-dropper-on-a-yellow-background-GjJZ5HBl2qQ).
+- unsplash-15.webp: a small glass jar — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-small-glass-jar-L490CioNHjk).
+- unsplash-16.webp: a jar of food — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-jar-of-food-ho8qGmRo-7I).
+- unsplash-17.webp: four different colors of paint on a white surface — [Sayan Majhi](https://unsplash.com/@minimalsayan), [photo](https://unsplash.com/photos/four-different-colors-of-paint-on-a-white-surface-C5VuD2ZMf1U).
+- unsplash-18.webp: Anti-aging skincare product box on an orange background — [Ela De Pure](https://unsplash.com/@eladepure), [photo](https://unsplash.com/photos/anti-aging-skincare-product-box-on-an-orange-background-44dVDR_IcJo).
+- unsplash-19.webp: a bottle of liquid sitting next to a coconut — [Blend Archive](https://unsplash.com/@blendarchive), [photo](https://unsplash.com/photos/a-bottle-of-liquid-sitting-next-to-a-coconut-ab1L4COJhUI).
+- unsplash-20.webp: Anti-aging face mask sheets are neatly displayed — [Ela De Pure](https://unsplash.com/@eladepure), [photo](https://unsplash.com/photos/anti-aging-face-mask-sheets-are-neatly-displayed-XttfKoc8YNI).
+- unsplash-21.webp: A shampoo bottle and a lotion pump beside a stack of four grey stones — [mansi yadav](https://unsplash.com/@mansiyadav0308), [photo](https://unsplash.com/photos/shampoo-and-lotion-bottles-with-stones-7Jb5nh_m6kE).
+- unsplash-22.webp: Four cylindrical pedestals of varying heights on a solid beige background — [Rodion Kutsaiev](https://unsplash.com/@frostroomhead), [photo](https://unsplash.com/photos/cylindrical-pedestals-on-beige-background-6W8H4puOJB0).
+- unsplash-23.webp: a white plastic bottle — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-white-plastic-bottle-EUlDhZSyMpg).
+- unsplash-24.webp: a jar of jam — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-jar-of-jam-Ce9-msdjOcM).
+- unsplash-25.webp: a group of candles sitting next to each other — [pmv chamara](https://unsplash.com/@pmvch), [photo](https://unsplash.com/photos/a-group-of-candles-sitting-next-to-each-other-KLU0scqbKQ0).
+- unsplash-26.webp: white paper on brown wooden table — [Sarah Evans](https://unsplash.com/@illuztrate), [photo](https://unsplash.com/photos/white-paper-on-brown-wooden-table-kaa7DQ74YiY).
+- unsplash-27.webp: a jar of food — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-jar-of-food-JHrd4UoF7NE).
+- unsplash-28.webp: a white towel and a white towel — [mockupbee](https://unsplash.com/@mockupbee), [photo](https://unsplash.com/photos/a-white-towel-and-a-white-towel-uVT5GktsQ6o).
+- unsplash-29.webp: Bottles and bubbles floating against a white backdrop — [Shubham Dhage](https://unsplash.com/@theshubhamdhage), [photo](https://unsplash.com/photos/bottles-and-bubbles-floating-against-a-white-backdrop-zU82v3xVR4E).
+- unsplash-30.webp: a white light bulb — [personalgraphic.com](https://unsplash.com/@personal_graphic), [photo](https://unsplash.com/photos/a-white-light-bulb-UZUaavtm-_I).
+- unsplash-31.webp: a white bottle with a red cap — [personalgraphic.com](https://unsplash.com/@personal_graphic), [photo](https://unsplash.com/photos/a-white-bottle-with-a-red-cap-t0eMCI6ekDA).
+- unsplash-32.webp: A pink box and a white tube of cream — [Avtar Singh](https://unsplash.com/@avtar9w), [photo](https://unsplash.com/photos/a-pink-box-and-a-white-tube-of-cream-X2Q219qUF6A).
+- unsplash-33.webp: a group of candles sitting on top of a wooden table — [pmv chamara](https://unsplash.com/@pmvch), [photo](https://unsplash.com/photos/a-group-of-candles-sitting-on-top-of-a-wooden-table-hQFq0SNn2zg).
+- unsplash-34.webp: A smartphone displaying abstract art on a teal surface — [0x3d](https://unsplash.com/@0x3d), [photo](https://unsplash.com/photos/a-smartphone-displaying-abstract-art-on-a-teal-surface-BK8g9zWjETI).
+- unsplash-35.webp: a small glass jar with a black lid and a black cap — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-small-glass-jar-with-a-black-lid-and-a-black-cap-SkFiiNwrFdY).
+- unsplash-36.webp: a jar of peanut butter — [Supliful - Supplements On Demand](https://unsplash.com/@supliful), [photo](https://unsplash.com/photos/a-jar-of-peanut-butter-6S4-LPINOQ0).
+- unsplash-37.webp: A modern smartphone with a blank white screen — [Hudai Gayiran](https://unsplash.com/@hudaigayiran), [photo](https://unsplash.com/photos/a-modern-smartphone-with-a-blank-white-screen-J5nqcKfrkpk).
+- unsplash-38.webp: a carton of food sitting next to two kiwis — [Blend Archive](https://unsplash.com/@blendarchive), [photo](https://unsplash.com/photos/a-carton-of-food-sitting-next-to-two-kiwis-B-rU9yQkBKk).
+- unsplash-39.webp: Amber glass dropper bottle with blank label on concrete block — [Avtar Singh](https://unsplash.com/@avtar9w), [photo](https://unsplash.com/photos/amber-glass-dropper-bottle-with-blank-label-on-concrete-block-MkuwnDkT1s0).
+- unsplash-40.webp: black bottle — [Priscilla Du Preez 🇨🇦](https://unsplash.com/@priscilladupreez), [photo](https://unsplash.com/photos/black-bottle--xcCXCRi9Xg).
+- unsplash-41.webp: green bottle on white table — [Joan Tran](https://unsplash.com/@joanofarts), [photo](https://unsplash.com/photos/green-bottle-on-white-table-reEySFadyJQ).
+- unsplash-42.webp: a black and white bottle sitting on top of a wall — [Point Normal](https://unsplash.com/@normals), [photo](https://unsplash.com/photos/a-black-and-white-bottle-sitting-on-top-of-a-wall-mbWsdP0DTvY).
+- unsplash-43.webp: Clear bottle with white label filled with capsules — [NutraSeller Manufacturing](https://unsplash.com/@nutraseller), [photo](https://unsplash.com/photos/clear-bottle-with-white-label-filled-with-capsules-yYZthq7bucQ).
+- unsplash-44.webp: a jar of vitamins on a green background — [pmv chamara](https://unsplash.com/@pmvch), [photo](https://unsplash.com/photos/a-jar-of-vitamins-on-a-green-background-x7rsBKIyzvs).
+- unsplash-45.webp: Geometric shapes in black, brown, and tan arranged on a light surface — [Lea L](https://unsplash.com/@leladesign), [photo](https://unsplash.com/photos/geometric-shapes-on-light-surface-q--99IzY8Lw).
+- unsplash-46.webp: a couple of bottles and a mirror — [Mariia Berezovsky](https://unsplash.com/@mariiaberezovsky), [photo](https://unsplash.com/photos/a-couple-of-bottles-and-a-mirror-EHOYpsqFBTk).
+- unsplash-47.webp: A laptop computer sitting on top of a table — [János Venczák](https://unsplash.com/@venczakjanos), [photo](https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-table-W1DXc3CwlgE).
+- unsplash-48.webp: Two red strawberry soda cans on pink background — [Cali](https://unsplash.com/@cryingmilkshake), [photo](https://unsplash.com/photos/two-red-strawberry-soda-cans-on-pink-background-iTcjuLJoWnM).
+- unsplash-49.webp: a candle sitting on top of a wooden table — [pmv chamara](https://unsplash.com/@pmvch), [photo](https://unsplash.com/photos/a-candle-sitting-on-top-of-a-wooden-table-3OZNndUxp_A).
+- unsplash-50.webp: a pink bottle of nail polish — [Mariia Berezovsky](https://unsplash.com/@mariiaberezovsky), [photo](https://unsplash.com/photos/a-pink-bottle-of-nail-polish-VoGDjcQ3exU).
