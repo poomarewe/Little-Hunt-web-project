@@ -52,7 +52,7 @@ The frontend accepts up to **4 MB on Vercel** to stay below the platform request
 
 ## Local verification
 
-Keep `"type": "module"` in both the repository root and server `package.json`. The backend emits ES-module imports, and the deployed Services function can use the root package scope. Without the root declaration, Node can interpret the generated `app.js` as CommonJS and fail with `Cannot use import statement outside a module` before any API route runs.
+Keep `"type": "module"` in both the repository root and server `package.json`. The backend entrypoint is explicitly `src/app.mts` (compiled as `app.mjs`), and its function includes the server package metadata. This prevents relying only on package-scope detection when Vercel packages the entrypoint. A deployment that reports `Cannot use import statement outside a module` for `app.js` is still using the old entrypoint or packaging.
 
 From the repository root:
 

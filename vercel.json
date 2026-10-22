@@ -44,11 +44,11 @@
     "server": {
       "root": "server",
       "framework": "express",
-      "entrypoint": "src/app.ts",
+      "entrypoint": "src/app.mts",
       "buildCommand": "npm run build",
       "functions": {
-        "src/app.ts": {
-          "includeFiles": "{seed-assets/**,node_modules/swagger-ui-dist/**,../node_modules/swagger-ui-dist/**}"
+        "src/app.mts": {
+          "includeFiles": "{package.json,seed-assets/**,node_modules/swagger-ui-dist/**,../node_modules/swagger-ui-dist/**}"
         }
       }
     }
