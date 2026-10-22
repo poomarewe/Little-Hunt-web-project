@@ -8,5 +8,13 @@ export function reportServerError(context: string, error: unknown) {
       : [];
     return [...own, ...(Array.isArray(item.errors) ? item.errors.flatMap(codes) : [])];
   };
-  console.error(context, { codes: [...new Set(codes(error))].slice(0, 8) });
+  const message = error instanceof Error ? error.message : '';
+  const reason = [
+    ['tenant-or-user-not-found', /tenant or user not found/i],
+    ['database-password-rejected', /password authentication failed/i],
+    ['pooler-circuit-breaker', /circuit breaker/i],
+    ['database-connection-limit', /max.?clients|too many connections/i],
+    ['database-upstream-unavailable', /connection refused|unable to establish connection/i],
+  ].find(([, pattern]) => (pattern as RegExp).test(message))?.[0];
+  console.error(context, { codes: [...new Set(codes(error))].slice(0, 8), ...(reason ? { reason } : {}) });
 }

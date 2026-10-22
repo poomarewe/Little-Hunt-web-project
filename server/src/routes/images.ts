@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url';
 import type { ImageStorage } from '../services/image-storage.js';
 import { HttpError } from '../services/validation.js';
 const assets = fileURLToPath(new URL('../../seed-assets/', import.meta.url));
+// Vercel can relocate compiled modules while includeFiles stays under the service root.
+const assetDirectories = [...new Set([
+  assets,
+  path.resolve('seed-assets'),
+  path.resolve('server/seed-assets'),
+])];
 export function imageRoutes(storage: ImageStorage) {
   const router = Router();
   router.get('/:filename', async (req, res) => {
@@ -18,10 +24,13 @@ export function imageRoutes(storage: ImageStorage) {
         : null;
     let bytes: Buffer | null = null;
     if (seed) {
-      try {
-        bytes = await readFile(path.join(assets, seed));
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      for (const directory of assetDirectories) {
+        try {
+          bytes = await readFile(path.join(directory, seed));
+          break;
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+        }
       }
     }
     if (!bytes) bytes = await storage.read(filename);
