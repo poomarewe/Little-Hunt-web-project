@@ -5,6 +5,7 @@ import { useProductFeed } from '../catalog-feed';
 import { money, useResource } from '../api';
 import { useInstantCartAdd } from '../cart-add';
 import { ProductGallery } from '../ProductGallery';
+import CatalogAutoLoad from '../CatalogAutoLoad';
 import { LoadState, Notice, ProductImage, GallerySkeleton } from '../components';
 import type { Product, Lookup } from '../types';
 import { useSession } from '../session';
@@ -95,21 +96,13 @@ export function Catalog() {
             Try again
           </button>
         )}
-        {list.data && (
-          <div className="pagination load-more">
-            <p className="muted small" aria-live="polite">
-              {list.data.total.toLocaleString('en-US')} products · Keep exploring
-            </p>
-            {list.data.total > 0 && !list.error && (
-              <button
-                className="secondary"
-                disabled={list.loading}
-                onClick={list.error ? list.refresh : list.loadMore}
-              >
-                {list.loading ? 'Loading…' : list.error ? 'Retry loading more' : 'Load more'}
-              </button>
-            )}
-          </div>
+        {list.data && list.data.total > 0 && (
+          <CatalogAutoLoad
+            enabled={!list.error && (list.batches.at(-1)?.items.length || 0) > 0}
+            loading={list.loading}
+            generation={list.batches.length}
+            onLoad={list.loadMore}
+          />
         )}
       </section>
     </>

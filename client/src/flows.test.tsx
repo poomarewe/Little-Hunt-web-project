@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render as renderUI, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render as renderUI,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { Catalog } from './pages/Catalog';
 import { AuthPage, Profile } from './pages/Account';
@@ -50,15 +57,53 @@ describe('shop UI flows', () => {
     );
   });
   it('keeps catalog filters, result counts and pagination connected', async () => {
+    let reachBottom = () => {};
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(private callback: IntersectionObserverCallback) {}
+        observe(element: Element) {
+          if (element.classList.contains('catalog-auto-load'))
+            reachBottom = () =>
+              this.callback(
+                [{ target: element, isIntersecting: true } as IntersectionObserverEntry],
+                {} as IntersectionObserver,
+              );
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    );
     const fetch = vi.fn().mockImplementation(async (path: string) => {
+      if (path === '/api/auth/me') return respond({ message: 'Sign in' }, 401);
       if (path.startsWith('/api/products'))
-        return respond({ items: [], total: 25, page: 1, pageSize: 12 });
+        return respond({
+          items: [
+            {
+              id: 'sample-product',
+              name: 'Product',
+              price: '100',
+              brandName: 'Sample',
+              typeName: 'Sample',
+              imageUrl: null,
+              brandId: 'sample',
+              typeId: 'sample',
+              sku: 'SAMPLE',
+              description: '',
+            },
+          ],
+          total: 25,
+          page: Number(new URL(path, 'http://localhost').searchParams.get('page')),
+          pageSize: 12,
+        });
       return respond([{ id: 'sample', name: 'Sample' }]);
     });
     vi.stubGlobal('fetch', fetch);
     render(
       <MemoryRouter>
-        <Catalog />
+        <SessionProvider>
+          <Catalog />
+        </SessionProvider>
       </MemoryRouter>,
     );
     await screen.findByText('25 items');
@@ -71,8 +116,9 @@ describe('shop UI flows', () => {
     await waitFor(() =>
       expect(fetch.mock.calls.some(([path]) => path.includes('typeId=sample'))).toBe(true),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
-    await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
+    await waitFor(() => {
+      act(() => reachBottom());
       expect(
         fetch.mock.calls.some(
           ([path]) =>
@@ -80,8 +126,8 @@ describe('shop UI flows', () => {
             path.includes('brandId=sample') &&
             path.includes('typeId=sample'),
         ),
-      ).toBe(true),
-    );
+      ).toBe(true);
+    });
   });
   it('keeps cart quantity and remove controls connected', async () => {
     const fetch = vi.fn().mockImplementation(async (path: string) => {
@@ -183,8 +229,10 @@ describe('shop UI flows', () => {
         ),
     );
     render(
-      <MemoryRouter>
-        <Catalog />
+      <MemoryRouter initialEntries={['/home?q=error-flow']}>
+        <SessionProvider>
+          <Catalog />
+        </SessionProvider>
       </MemoryRouter>,
     );
     await screen.findByRole('alert');

@@ -1528,6 +1528,13 @@
 .catalog-batch {
   overflow-anchor: none;
 }
+.catalog-auto-load {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 12px;
+}
 .catalog-batches {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
