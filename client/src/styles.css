@@ -3972,6 +3972,13 @@ summary:focus-visible {
     font-weight: 400;
     letter-spacing: 0;
   }
+  .cart-page .summary > .mobile-summary-toggle:hover:not(:disabled),
+  .cart-page .summary > .mobile-summary-toggle:active {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: none;
+    scale: none;
+  }
   .cart-page .summary > button:not(.mobile-summary-toggle) {
     grid-column: 2;
     grid-row: 1;
