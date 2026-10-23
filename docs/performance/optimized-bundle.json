@@ -1,0 +1,19 @@
+{
+  "description": "Initial JavaScript: entry plus recursive static imports; excludes lazy routes, CSS, images and fonts. Gzip is measured per file.",
+  "files": [
+    {
+      "file": "assets/index-950edy6-.js",
+      "bytes": 305425,
+      "gzipBytes": 96053
+    }
+  ],
+  "initialBytes": 305425,
+  "initialGzipBytes": 96053,
+  "deferredChunks": [
+    "assets/Orders-C0va6Pfl.js",
+    "assets/Account-DYycT8yS.js",
+    "assets/Admin-DFVOQXBD.js",
+    "assets/ProductDetail-C259a3Os.js",
+    "assets/ShopInformation-C5k3ynvV.js"
+  ]
+}

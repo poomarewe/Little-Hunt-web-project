@@ -1,0 +1,317 @@
+{
+  "environment": {
+    "engine": "Disposable PGlite, serialized single connection",
+    "transport": "Loopback HTTP through Supertest",
+    "fixture": "50 products; separate shopper accounts; bcrypt cost 11",
+    "pausesMs": [
+      300,
+      300,
+      500,
+      350,
+      500
+    ],
+    "note": "Accelerated shopping simulation, not a production capacity estimate. No production data or external services are used."
+  },
+  "stages": [
+    {
+      "users": 10,
+      "requests": 120,
+      "elapsedMs": 3960,
+      "requestsPerSecond": 30.31,
+      "p95Ms": 1190.94,
+      "sql": 660,
+      "failures": [],
+      "confirmedOrders": 10,
+      "endpoints": {
+        "browse": {
+          "requests": 10,
+          "sql": 20,
+          "sqlPerRequest": 2,
+          "p50Ms": 8.11,
+          "p95Ms": 14.4,
+          "unexpectedStatuses": 0
+        },
+        "search": {
+          "requests": 10,
+          "sql": 20,
+          "sqlPerRequest": 2,
+          "p50Ms": 9.95,
+          "p95Ms": 15.71,
+          "unexpectedStatuses": 0
+        },
+        "product": {
+          "requests": 10,
+          "sql": 10,
+          "sqlPerRequest": 1,
+          "p50Ms": 14.85,
+          "p95Ms": 18.6,
+          "unexpectedStatuses": 0
+        },
+        "login": {
+          "requests": 10,
+          "sql": 20,
+          "sqlPerRequest": 2,
+          "p50Ms": 1191.06,
+          "p95Ms": 1192.04,
+          "unexpectedStatuses": 0
+        },
+        "add": {
+          "requests": 20,
+          "sql": 210,
+          "sqlPerRequest": 10.5,
+          "p50Ms": 68.88,
+          "p95Ms": 363.29,
+          "unexpectedStatuses": 0
+        },
+        "cart": {
+          "requests": 10,
+          "sql": 50,
+          "sqlPerRequest": 5,
+          "p50Ms": 42.67,
+          "p95Ms": 45.73,
+          "unexpectedStatuses": 0
+        },
+        "quantity": {
+          "requests": 10,
+          "sql": 100,
+          "sqlPerRequest": 10,
+          "p50Ms": 68.38,
+          "p95Ms": 70,
+          "unexpectedStatuses": 0
+        },
+        "checkout": {
+          "requests": 10,
+          "sql": 120,
+          "sqlPerRequest": 12,
+          "p50Ms": 80.47,
+          "p95Ms": 82.33,
+          "unexpectedStatuses": 0
+        },
+        "order": {
+          "requests": 10,
+          "sql": 40,
+          "sqlPerRequest": 4,
+          "p50Ms": 41.15,
+          "p95Ms": 72.34,
+          "unexpectedStatuses": 0
+        },
+        "repeat-checkout": {
+          "requests": 10,
+          "sql": 50,
+          "sqlPerRequest": 5,
+          "p50Ms": 37.54,
+          "p95Ms": 40.07,
+          "unexpectedStatuses": 0
+        },
+        "empty-cart": {
+          "requests": 10,
+          "sql": 20,
+          "sqlPerRequest": 2,
+          "p50Ms": 22.28,
+          "p95Ms": 34.99,
+          "unexpectedStatuses": 0
+        }
+      }
+    },
+    {
+      "users": 25,
+      "requests": 300,
+      "elapsedMs": 6804,
+      "requestsPerSecond": 44.09,
+      "p95Ms": 3150.33,
+      "sql": 1650,
+      "failures": [],
+      "confirmedOrders": 25,
+      "endpoints": {
+        "browse": {
+          "requests": 25,
+          "sql": 50,
+          "sqlPerRequest": 2,
+          "p50Ms": 6.82,
+          "p95Ms": 9.91,
+          "unexpectedStatuses": 0
+        },
+        "search": {
+          "requests": 25,
+          "sql": 50,
+          "sqlPerRequest": 2,
+          "p50Ms": 11.59,
+          "p95Ms": 15.54,
+          "unexpectedStatuses": 0
+        },
+        "product": {
+          "requests": 25,
+          "sql": 25,
+          "sqlPerRequest": 1,
+          "p50Ms": 6.77,
+          "p95Ms": 8.57,
+          "unexpectedStatuses": 0
+        },
+        "login": {
+          "requests": 25,
+          "sql": 50,
+          "sqlPerRequest": 2,
+          "p50Ms": 3150.76,
+          "p95Ms": 3546.26,
+          "unexpectedStatuses": 0
+        },
+        "add": {
+          "requests": 50,
+          "sql": 525,
+          "sqlPerRequest": 10.5,
+          "p50Ms": 172.84,
+          "p95Ms": 525.2,
+          "unexpectedStatuses": 0
+        },
+        "cart": {
+          "requests": 25,
+          "sql": 125,
+          "sqlPerRequest": 5,
+          "p50Ms": 90.69,
+          "p95Ms": 173.95,
+          "unexpectedStatuses": 0
+        },
+        "quantity": {
+          "requests": 25,
+          "sql": 250,
+          "sqlPerRequest": 10,
+          "p50Ms": 173.89,
+          "p95Ms": 193.39,
+          "unexpectedStatuses": 0
+        },
+        "checkout": {
+          "requests": 25,
+          "sql": 300,
+          "sqlPerRequest": 12,
+          "p50Ms": 135.13,
+          "p95Ms": 166.53,
+          "unexpectedStatuses": 0
+        },
+        "order": {
+          "requests": 25,
+          "sql": 100,
+          "sqlPerRequest": 4,
+          "p50Ms": 159.75,
+          "p95Ms": 167.59,
+          "unexpectedStatuses": 0
+        },
+        "repeat-checkout": {
+          "requests": 25,
+          "sql": 125,
+          "sqlPerRequest": 5,
+          "p50Ms": 113.89,
+          "p95Ms": 116.33,
+          "unexpectedStatuses": 0
+        },
+        "empty-cart": {
+          "requests": 25,
+          "sql": 50,
+          "sqlPerRequest": 2,
+          "p50Ms": 83.1,
+          "p95Ms": 99.93,
+          "unexpectedStatuses": 0
+        }
+      }
+    },
+    {
+      "users": 50,
+      "requests": 600,
+      "elapsedMs": 11140,
+      "requestsPerSecond": 53.86,
+      "p95Ms": 5048.37,
+      "sql": 3300,
+      "failures": [],
+      "confirmedOrders": 50,
+      "endpoints": {
+        "browse": {
+          "requests": 50,
+          "sql": 100,
+          "sqlPerRequest": 2,
+          "p50Ms": 6.84,
+          "p95Ms": 18.68,
+          "unexpectedStatuses": 0
+        },
+        "search": {
+          "requests": 50,
+          "sql": 100,
+          "sqlPerRequest": 2,
+          "p50Ms": 11.8,
+          "p95Ms": 20.16,
+          "unexpectedStatuses": 0
+        },
+        "product": {
+          "requests": 50,
+          "sql": 50,
+          "sqlPerRequest": 1,
+          "p50Ms": 7.14,
+          "p95Ms": 21.26,
+          "unexpectedStatuses": 0
+        },
+        "login": {
+          "requests": 50,
+          "sql": 100,
+          "sqlPerRequest": 2,
+          "p50Ms": 5050.34,
+          "p95Ms": 5761.32,
+          "unexpectedStatuses": 0
+        },
+        "add": {
+          "requests": 100,
+          "sql": 1050,
+          "sqlPerRequest": 10.5,
+          "p50Ms": 298.68,
+          "p95Ms": 1564.19,
+          "unexpectedStatuses": 0
+        },
+        "cart": {
+          "requests": 50,
+          "sql": 250,
+          "sqlPerRequest": 5,
+          "p50Ms": 209.11,
+          "p95Ms": 216.21,
+          "unexpectedStatuses": 0
+        },
+        "quantity": {
+          "requests": 50,
+          "sql": 500,
+          "sqlPerRequest": 10,
+          "p50Ms": 249.67,
+          "p95Ms": 256.74,
+          "unexpectedStatuses": 0
+        },
+        "checkout": {
+          "requests": 50,
+          "sql": 600,
+          "sqlPerRequest": 12,
+          "p50Ms": 212.18,
+          "p95Ms": 286.63,
+          "unexpectedStatuses": 0
+        },
+        "order": {
+          "requests": 50,
+          "sql": 200,
+          "sqlPerRequest": 4,
+          "p50Ms": 156.32,
+          "p95Ms": 189.48,
+          "unexpectedStatuses": 0
+        },
+        "repeat-checkout": {
+          "requests": 50,
+          "sql": 250,
+          "sqlPerRequest": 5,
+          "p50Ms": 147.96,
+          "p95Ms": 154.66,
+          "unexpectedStatuses": 0
+        },
+        "empty-cart": {
+          "requests": 50,
+          "sql": 100,
+          "sqlPerRequest": 2,
+          "p50Ms": 73.21,
+          "p95Ms": 113.02,
+          "unexpectedStatuses": 0
+        }
+      }
+    }
+  ]
+}

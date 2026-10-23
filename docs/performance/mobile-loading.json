@@ -1,0 +1,99 @@
+{
+  "environment": "Headless Chromium; cold context per run; alternating five pairs; 390x844; 100ms latency; 1.5Mbps download; 4x CPU slowdown; loopback Vite preview without gzip; fixed mocked product/API; excludes real database and real product image transfer. readyMs is first card visible plus fonts ready, not a standard web vital.",
+  "runs": [
+    {
+      "round": 1,
+      "label": "baseline",
+      "readyMs": 2275,
+      "fcpMs": 1852,
+      "lcpMs": 2064,
+      "jsBytes": 510977
+    },
+    {
+      "round": 1,
+      "label": "optimized",
+      "readyMs": 1951,
+      "fcpMs": 1416,
+      "lcpMs": 1748,
+      "jsBytes": 305425
+    },
+    {
+      "round": 2,
+      "label": "baseline",
+      "readyMs": 2213,
+      "fcpMs": 1684,
+      "lcpMs": 2004,
+      "jsBytes": 510977
+    },
+    {
+      "round": 2,
+      "label": "optimized",
+      "readyMs": 1958,
+      "fcpMs": 1400,
+      "lcpMs": 1732,
+      "jsBytes": 305425
+    },
+    {
+      "round": 3,
+      "label": "baseline",
+      "readyMs": 2200,
+      "fcpMs": 1676,
+      "lcpMs": 1988,
+      "jsBytes": 510977
+    },
+    {
+      "round": 3,
+      "label": "optimized",
+      "readyMs": 1937,
+      "fcpMs": 1408,
+      "lcpMs": 1736,
+      "jsBytes": 305425
+    },
+    {
+      "round": 4,
+      "label": "baseline",
+      "readyMs": 2257,
+      "fcpMs": 1728,
+      "lcpMs": 2040,
+      "jsBytes": 510977
+    },
+    {
+      "round": 4,
+      "label": "optimized",
+      "readyMs": 1959,
+      "fcpMs": 1436,
+      "lcpMs": 1756,
+      "jsBytes": 305425
+    },
+    {
+      "round": 5,
+      "label": "baseline",
+      "readyMs": 2195,
+      "fcpMs": 1672,
+      "lcpMs": 1992,
+      "jsBytes": 510977
+    },
+    {
+      "round": 5,
+      "label": "optimized",
+      "readyMs": 1920,
+      "fcpMs": 1404,
+      "lcpMs": 1724,
+      "jsBytes": 305425
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "readyMs": 2213,
+      "fcpMs": 1684,
+      "lcpMs": 2004,
+      "jsBytes": 510977
+    },
+    "optimized": {
+      "readyMs": 1951,
+      "fcpMs": 1408,
+      "lcpMs": 1736,
+      "jsBytes": 305425
+    }
+  }
+}

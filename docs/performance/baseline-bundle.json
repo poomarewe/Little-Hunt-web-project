@@ -1,0 +1,13 @@
+{
+  "description": "Initial JavaScript: entry plus recursive static imports; excludes lazy routes, CSS, images and fonts. Gzip is measured per file.",
+  "files": [
+    {
+      "file": "assets/index-Cd_Fixac.js",
+      "bytes": 510977,
+      "gzipBytes": 134388
+    }
+  ],
+  "initialBytes": 510977,
+  "initialGzipBytes": 134388,
+  "deferredChunks": []
+}

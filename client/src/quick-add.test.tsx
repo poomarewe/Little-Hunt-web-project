@@ -6,7 +6,7 @@ import { ProductCard } from './components';
 import { NotificationProvider } from './notifications';
 import { SessionProvider, useSession } from './session';
 import { CartPage } from './pages/Orders';
-import { ProductDetail } from './pages/Catalog';
+import { ProductDetail } from './pages/ProductDetail';
 const product = {
   id: 'product',
   name: 'Mockup',

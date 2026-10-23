@@ -1,0 +1,21 @@
+{
+  "environment": "Headless Chromium; built production client; isolated mocked API, no live writes",
+  "checks": [
+    "Guest shop loads without account, cart or admin JavaScript",
+    "Guest guard, lazy registration, sign-in and return to shop work",
+    "Mobile cart total updates, expands, stays above navigation and has no overflow",
+    "Checkout confirmation reaches order details with correct quantity and total",
+    "Lazy profile route works at desktop width"
+  ],
+  "browserErrors": [],
+  "loadedScripts": [
+    "/assets/index-950edy6-.js",
+    "/assets/ProductDetail-C259a3Os.js",
+    "/assets/Account-DYycT8yS.js",
+    "/assets/upload-limits-DM1oBzCv.js",
+    "/assets/Orders-C0va6Pfl.js",
+    "/assets/index-950edy6-.js",
+    "/assets/Account-DYycT8yS.js",
+    "/assets/upload-limits-DM1oBzCv.js"
+  ]
+}
