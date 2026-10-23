@@ -10,6 +10,7 @@ import { LoadState, Notice, ProductImage, GallerySkeleton } from '../components'
 import type { Product, Lookup } from '../types';
 import { useSession } from '../session';
 import { Icon } from '../design';
+import { setPageMetadata } from '../metadata';
 
 export function Catalog() {
   const [params, setParams] = useSearchParams();
@@ -121,6 +122,21 @@ export function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   useEffect(() => setQuantity(1), [id]);
   const product = resource.data;
+  useEffect(() => {
+    if (!product) return;
+    const description = product.description
+      .split(/\n\s*\nPhoto by /)[0]
+      .replace(/\s+/g, ' ')
+      .trim();
+    setPageMetadata(
+      `${product.name} | little haunt`,
+      description.slice(0, 160) ||
+        `Discover ${product.name} by ${product.brandName} at little haunt.`,
+      `/products/${product.id}`,
+      true,
+      product.imageUrl || undefined,
+    );
+  }, [product]);
   const rawDescription = product?.description || '';
   const creditStart = rawDescription.search(/\n\s*\n(?=Photo by [^\n]+ on Unsplash\.)/);
   const description = creditStart >= 0 ? rawDescription.slice(0, creditStart) : rawDescription;

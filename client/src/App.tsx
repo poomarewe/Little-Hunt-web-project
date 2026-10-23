@@ -19,6 +19,7 @@ import { CartPage, Orders, OrderDetail } from './pages/Orders';
 import { AdminProducts, AdminProductEdit, AdminMembers, MemberOrders } from './pages/Admin';
 import ShopFooter from './ShopFooter';
 import { ShopInformation } from './pages/ShopInformation';
+import { PageMetadata } from './metadata';
 
 function Guard({ children, role }: { children: ReactNode; role?: 'member' | 'admin' }) {
   const { user, loading, error, refreshUser } = useSession();
@@ -67,6 +68,7 @@ function Layout() {
         <Notice error={action.error || session.error} />
       </div>
       <main className="app-main">
+        <PageMetadata />
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
           <Route path="/home" element={<Catalog />} />
