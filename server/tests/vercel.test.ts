@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import request from 'supertest';
 import sharp from 'sharp';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -18,6 +19,15 @@ function app(trustProxy = false) {
   });
 }
 describe('Vercel deployment compatibility', () => {
+  it('serves footer information URLs through the client app on direct visits and refreshes', () => {
+    const config = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+    for (const source of ['/policy', '/guidelines']) {
+      expect(config.services.client.rewrites).toContainEqual({
+        source,
+        destination: '/index.html',
+      });
+    }
+  });
   it('serves bundled catalog photos and legacy demo URLs without runtime disk writes', async () => {
     const server = app();
     for (const file of ['unsplash-01.webp', 'unsplash-50.webp', 'demo-1.webp']) {

@@ -124,9 +124,6 @@ function ToastPill({
           {toast.kind === 'error' ? '!' : '✓'}
         </span>
         <p>{toast.message}</p>
-        <span className="toast-seconds" aria-hidden="true">
-          {Math.ceil(remaining / 1000)}s
-        </span>
         <button
           className="toast-close"
           type="button"

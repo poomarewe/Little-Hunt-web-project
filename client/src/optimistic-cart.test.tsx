@@ -59,12 +59,16 @@ describe('optimistic cart', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Increase quantity Sample' }));
     expect(screen.getByText('3')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Place order' }).hasAttribute('disabled')).toBe(true);
-    expect(screen.getAllByText('฿300.00')).toHaveLength(2);
+    expect(screen.getAllByText('฿300.00')).toHaveLength(3);
+    const summaryToggle = screen.getByRole('button', { name: /Total.*Order summary/ });
+    expect(summaryToggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(summaryToggle);
+    expect(summaryToggle.getAttribute('aria-expanded')).toBe('true');
     expect(screen.queryByText('Loading…')).toBeNull();
     await act(async () => finish(reply({ message: 'Save failed' }, 503)));
     await screen.findByText('Save failed');
     await waitFor(() => expect(screen.getByText('2')).toBeTruthy());
-    expect(screen.getAllByText('฿200.00')).toHaveLength(2);
+    expect(screen.getAllByText('฿200.00')).toHaveLength(3);
   });
   it('removes a row immediately and restores it if deletion fails', async () => {
     let finish: (value: unknown) => void = () => {};

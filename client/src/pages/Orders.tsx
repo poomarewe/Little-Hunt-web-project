@@ -23,6 +23,7 @@ export function CartPage() {
     navigate = useNavigate();
   const { confirm, confirmationDialog } = useConfirmation();
   const pendingMutation = useRef(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   function mutate(work: () => Promise<unknown>, change: (cart: Cart) => Cart) {
     if (pendingMutation.current || checkout.busy || session.cartSyncing || !resource.data) return;
     pendingMutation.current = true;
@@ -65,12 +66,35 @@ export function CartPage() {
       total: items.reduce((sum, item) => sum + Number(item.subtotal), 0).toFixed(2),
     };
   }
+  const clearCart = async () => {
+    if (
+      await confirm({
+        title: 'Clear your cart?',
+        message: 'All items will be removed from your cart. You can add them again anytime.',
+        confirmLabel: 'Clear cart',
+        danger: true,
+      })
+    )
+      mutate(
+        () => api('/cart', json('DELETE')),
+        (cart) => ({ ...cart, items: [], quantity: 0, total: '0.00' }),
+      );
+  };
   return (
-    <section className="content secondary-page">
+    <section className="content secondary-page cart-page">
       {confirmationDialog}
       <p className="eyebrow">A FEW GOOD FINDS</p>
       <div className="page-title-row">
         <h1>Shopping cart</h1>
+        {!!resource.data?.items.length && (
+          <button
+            className="cart-clear-mobile"
+            disabled={action.busy || checkout.busy || session.cartSyncing}
+            onClick={clearCart}
+          >
+            Clear All
+          </button>
+        )}
       </div>
       <Notice {...action} />
       <Notice {...checkout} />
@@ -98,7 +122,7 @@ export function CartPage() {
                         <Link to={`/products/${item.productId}`}>
                           <strong>{item.name}</strong>
                         </Link>
-                        <p className="muted small">{money(item.price)} / items</p>
+                        <p className="muted small">{money(item.price)} / item</p>
                         <div className="quantity">
                           <button
                             aria-label={`Decrease quantity ${item.name}`}
@@ -170,37 +194,36 @@ export function CartPage() {
                     <button
                       className="danger"
                       disabled={action.busy || checkout.busy || session.cartSyncing}
-                      onClick={async () => {
-                        if (
-                          await confirm({
-                            title: 'Clear your cart?',
-                            message:
-                              'All items will be removed from your cart. You can add them again anytime.',
-                            confirmLabel: 'Clear cart',
-                            danger: true,
-                          })
-                        )
-                          mutate(
-                            () => api('/cart', json('DELETE')),
-                            (cart) => ({ ...cart, items: [], quantity: 0, total: '0.00' }),
-                          );
-                      }}
+                      onClick={clearCart}
                     >
                       Clear cart
                     </button>
                   </section>
                 </div>
-                <aside className="panel summary">
-                  <h2>
-                    <Icon name="bag" /> Order summary
-                  </h2>
-                  <p className="summary-row">
-                    <span>{resource.data.quantity} items</span>
+                <aside className={`panel summary${summaryOpen ? ' summary-open' : ''}`}>
+                  <h2>Order summary</h2>
+                  <button
+                    type="button"
+                    className="mobile-summary-toggle"
+                    aria-expanded={summaryOpen}
+                    aria-controls="cart-summary-details"
+                    onClick={() => setSummaryOpen(!summaryOpen)}
+                  >
+                    <span>
+                      Total <span aria-hidden="true">{summaryOpen ? '−' : '+'}</span>
+                    </span>
                     <strong>{money(resource.data.total)}</strong>
-                  </p>
-                  <p className="muted small">
-                    Confirm to place your order. No online payment will be collected.
-                  </p>
+                    <span className="sr-only">Order summary</span>
+                  </button>
+                  <div id="cart-summary-details" className="cart-summary-details">
+                    <p className="summary-row">
+                      <span>{resource.data.quantity} items</span>
+                      <strong>{money(resource.data.total)}</strong>
+                    </p>
+                    <p className="muted small">
+                      Confirm to place your order. No online payment will be collected.
+                    </p>
+                  </div>
                   <button
                     disabled={
                       action.busy || checkout.busy || session.cartSyncing || !resource.data.id
@@ -226,7 +249,6 @@ export function CartPage() {
                       });
                     }}
                   >
-                    <Icon name="lock" />
                     {checkout.busy ? 'Confirming your order…' : 'Place order'}
                   </button>
                 </aside>

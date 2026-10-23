@@ -6,7 +6,7 @@ import { api, json, useAction } from '../api';
 import { Notice } from '../components';
 import { useSession } from '../session';
 import type { Member } from '../types';
-import { Icon, ShoppingIllustration } from '../design';
+import { Icon } from '../design';
 
 export function AuthPage({ register = false }: { register?: boolean }) {
   const action = useAction(),
@@ -95,7 +95,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <div className="auth-form-side">
           <div className="auth-topline">
             <Link className="auth-back" to="/home" aria-label="Back to home">
-              <Icon name="arrowLeft" />
+              Back to shop
             </Link>
             <p>
               {register ? 'Already have an account? ' : 'New here? '}
@@ -119,7 +119,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
                 <label className="sr-only" htmlFor="auth-name">
                   Name
                 </label>
-                <Icon name="user" />
                 <input
                   id="auth-name"
                   name="name"
@@ -136,7 +135,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
               <label className="sr-only" htmlFor="auth-email">
                 Email
               </label>
-              <Icon name="mail" />
               <input
                 id="auth-email"
                 name="email"
@@ -153,7 +151,6 @@ export function AuthPage({ register = false }: { register?: boolean }) {
               <label className="sr-only" htmlFor="auth-password">
                 Password
               </label>
-              <Icon name="lock" />
               <input
                 id="auth-password"
                 name="password"
@@ -172,20 +169,19 @@ export function AuthPage({ register = false }: { register?: boolean }) {
                 aria-pressed={showPassword}
                 onClick={() => setShowPassword(!showPassword)}
               >
-                <Icon name={showPassword ? 'eyeOff' : 'eye'} />
+                {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
             {fieldError('password')}
             {register && (
               <>
                 <p className="auth-password-hint">
-                  <Icon name="check" /> Use at least 8 characters.
+                  Use at least 8 characters.
                 </p>
                 <div className="auth-field">
                   <label className="sr-only" htmlFor="auth-confirm">
                     Confirm password
                   </label>
-                  <Icon name="lock" />
                   <input
                     id="auth-confirm"
                     name="confirmPassword"
@@ -202,20 +198,14 @@ export function AuthPage({ register = false }: { register?: boolean }) {
             )}
             <button className="auth-submit" disabled={action.busy}>
               {action.busy ? 'Working…' : register ? 'Sign up' : 'Sign in'}
-              <span>
-                <Icon name="arrow" />
-              </span>
             </button>
             <p className="auth-form-note">One account. All your favorite finds.</p>
           </form>
-          <div className="auth-language">
-            <span>EN</span> English <span className="auth-language-dot" /> little haunt
-          </div>
+          <nav className="auth-page-links" aria-label="Shop information">
+            <Link to="/policy">Policy</Link>
+            <Link to="/guidelines">Guidelines</Link>
+          </nav>
         </div>
-        <aside className="auth-art" aria-hidden="true">
-          <div className="auth-art-ribbon" />
-          <ShoppingIllustration />
-        </aside>
       </div>
     </section>
   );

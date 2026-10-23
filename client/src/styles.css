@@ -120,6 +120,7 @@
   button,
   .button {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-0 bg-brand px-6 py-3 text-sm font-medium text-white shadow-none transition-colors duration-150 cursor-pointer;
+    touch-action: manipulation;
   }
   button:hover,
   .button:hover {
@@ -565,7 +566,7 @@
     overflow-wrap: anywhere;
   }
   .product-copy strong {
-    @apply text-sm font-semibold text-white;
+    @apply text-sm font-normal text-white;
   }
   .card-arrow {
     @apply absolute right-4 bottom-4 grid size-7 place-items-center rounded-full bg-emerald-50 text-emerald-600;
@@ -665,11 +666,6 @@
   }
   .detail-copy .price {
     margin: 0;
-  }
-  .detail-currency {
-    font-size: 10px;
-    color: #777;
-    margin: 6px 0 28px;
   }
   .description-text {
     white-space: pre-wrap;
@@ -1098,7 +1094,7 @@
     @apply text-emerald-700;
   }
   .bottom-nav-item.is-active .nav-icon-wrap {
-    @apply bg-emerald-50;
+    @apply bg-transparent;
   }
   .bottom-nav-item:hover {
     @apply text-emerald-600;
@@ -1194,7 +1190,8 @@
   }
   .bottom-nav a[aria-current='page']::after {
     content: '';
-    @apply absolute inset-x-[35%] top-0 h-0.5 bg-brand;
+    @apply absolute bottom-2 left-1/2 size-1 rounded-full bg-brand;
+    transform: translateX(-50%);
   }
   .home-shell .nav-register {
     @apply border border-divider bg-white text-ink hover:bg-surface;
@@ -1445,7 +1442,7 @@
 .toast-progress {
   display: block;
   height: 100%;
-  background: var(--color-brand);
+  background: #333333;
   transform-origin: left;
   animation: toast-countdown linear forwards;
 }
@@ -1464,11 +1461,6 @@
   }
 }
 
-.toast-seconds {
-  font-size: 11px;
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
-}
 
 @keyframes toast-bounce-in {
   0% {
@@ -1635,8 +1627,9 @@
   bottom: 16px;
   right: 16px;
   z-index: 20;
+  width: 44px;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 0;
   border-radius: 8px;
   background: rgb(255 255 255 / 94%);
   color: var(--color-ink);
@@ -1804,8 +1797,50 @@ textarea {
   letter-spacing: 0.14em;
 }
 .product-copy h3 {
-  font-weight: 650;
+  font-family: 'Cormorant Garamond Variable', 'IBM Plex Sans Thai', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
   letter-spacing: -0.02em;
+}
+.product-brand-tag {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 80%);
+}
+
+.catalog .filters select {
+  appearance: none;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding: 12px 40px 12px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+@media (hover: hover) {
+  .catalog .filters select:hover {
+    border-color: #bdb8b2;
+    background-color: #fdfcfb;
+  }
+}
+.catalog .filters select:focus-visible {
+  border-color: var(--color-brand);
+}
+@media (forced-colors: active) {
+  .catalog .filters select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 .price,
 .order-total,
@@ -2086,7 +2121,7 @@ button.danger:disabled {
 }
 
 .product-card:has(.product-quick-add) .product-copy {
-  padding-right: 164px;
+  padding-right: 76px;
   padding-bottom: 20px;
 }
 
@@ -3002,6 +3037,62 @@ button.danger:disabled {
     width: 100%;
     border-radius: 0;
   }
+
+  /* A quiet Polaroid-style caption beneath each photo on phones. */
+  .catalog .product-card {
+    display: block;
+    margin-bottom: 0;
+    isolation: isolate;
+    background: white;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .catalog .product-card .product-copy {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    inset: auto;
+    min-height: 112px;
+    padding: 24px 24px 20px;
+    background: white;
+    color: var(--color-ink);
+    opacity: 1;
+  }
+  .catalog .product-card:has(.product-quick-add) .product-copy {
+    padding-right: 88px;
+    padding-bottom: 20px;
+  }
+  .catalog .product-copy .small {
+    color: var(--color-muted);
+    font-size: 11px;
+  }
+  .catalog .product-copy h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: var(--color-ink);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .catalog .product-copy strong {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .catalog .product-quick-add {
+    right: 24px;
+    bottom: 20px;
+    border: 1px solid rgb(58 54 50 / 10%);
+    border-radius: 12px;
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: none;
+  }
+  .catalog .product-brand-tag {
+    color: var(--color-muted);
+  }
 }
 
 /* Quiet secondary controls; primary and destructive colors stay distinct. */
@@ -3057,6 +3148,15 @@ input[type='file']::file-selector-button {
 .product-quick-add:hover {
   color: var(--color-secondary);
   background-color: var(--color-secondary-hover);
+}
+
+@media (max-width: 767px) {
+  .catalog .product-quick-add {
+    background-color: rgb(255 255 255 / 80%);
+  }
+  .catalog .product-quick-add:hover {
+    background-color: var(--color-secondary-hover);
+  }
 }
 
 .confirmation-modal {
@@ -3433,4 +3533,463 @@ input[type='file']::file-selector-button {
 
 #create-account {
   scroll-margin-top: 88px;
+}
+
+.cart-page .page-title-row h1,
+.cart-page .cart-line > div:nth-child(2) strong,
+.cart-page .summary h2 {
+  font-family: 'Cormorant Garamond Variable', 'IBM Plex Sans Thai', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.cart-page .page-title-row h1 {
+  font-size: clamp(34px, 4vw, 46px);
+}
+.cart-page .cart-line > div:nth-child(2) strong {
+  display: block;
+  font-size: 22px;
+}
+.cart-page .line-total .text-button,
+.cart-page .danger-zone > button {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #6b5a54;
+  font-size: 11px;
+  font-weight: 400;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #d6cfca;
+}
+.cart-page .line-total .text-button:hover:not(:disabled),
+.cart-page .danger-zone > button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-brand-deep);
+  text-decoration-color: currentColor;
+  box-shadow: none;
+}
+.cart-page .summary {
+  background: #faf8f5;
+  border: 1px solid #efebe6;
+  border-radius: 0;
+}
+.cart-page .summary h2 {
+  font-size: 26px;
+}
+.cart-page .summary > button {
+  min-height: 44px;
+  border-radius: 0;
+  letter-spacing: 0.15em;
+}
+.cart-page .quantity {
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+  border-radius: 0;
+  overflow: visible;
+}
+.cart-page .quantity button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: white;
+  border-radius: 0;
+}
+.cart-page .quantity button:hover:not(:disabled) {
+  background: var(--color-secondary-surface);
+}
+.cart-page .quantity span {
+  min-width: 40px;
+  font-weight: 400;
+}
+.cart-page .danger-zone {
+  border: 0;
+  border-top: 1px solid #ededed;
+  border-radius: 0;
+  padding: 24px 0 0;
+  background: transparent;
+}
+.cart-page .danger-zone h3 {
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.cart-page .danger-zone p {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.auth-page .auth-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.auth-page .auth-form-side {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 28px clamp(24px, 5vw, 56px) 24px;
+}
+.auth-page .auth-topline {
+  margin-bottom: 32px;
+  gap: 16px;
+}
+.auth-page .auth-back {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.auth-page .auth-form {
+  max-width: 400px;
+  padding-top: clamp(12px, 4vh, 40px);
+}
+.auth-page .auth-form h1 {
+  font-family: 'Cormorant Garamond Variable', 'IBM Plex Sans Thai', Georgia, serif;
+  font-size: clamp(36px, 5vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.auth-page .auth-kicker {
+  color: var(--color-muted);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+.auth-page .auth-subtitle {
+  line-height: 1.8;
+}
+.auth-page .password-toggle {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 0;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.auth-page .auth-submit {
+  justify-content: center;
+  margin-top: 28px;
+  min-height: 44px;
+  border-radius: 0;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+}
+.auth-page .auth-form-note {
+  text-align: center;
+  line-height: 1.8;
+}
+.auth-page-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 48px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+.auth-page-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.product-detail-page .detail-accordions details,
+.product-detail-page .detail-accordions details:last-child {
+  border-color: #f0f0f0;
+}
+.product-detail-page .detail-accordion-body {
+  color: #4a4a4a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.product-detail-page .detail-accordions summary svg {
+  display: none;
+}
+.product-detail-page .detail-accordions summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1;
+}
+.product-detail-page .detail-accordions details[open] summary::after {
+  content: '−';
+}
+.footer-brand > a {
+  font-family: 'Cormorant Garamond Variable', 'IBM Plex Sans Thai', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+/* Editorial product details share the catalog's serif hierarchy. */
+.product-detail-page .detail-kicker {
+  color: var(--color-muted);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+}
+.product-detail-page .detail-copy h1 {
+  font-family: 'Cormorant Garamond Variable', 'IBM Plex Sans Thai', Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  margin-bottom: 24px;
+}
+.product-detail-page .detail-copy .price {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.product-detail-page .detail-quantity {
+  grid-template-columns: 44px 56px 44px;
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+  border-radius: 0;
+}
+.product-detail-page .detail-quantity button,
+.product-detail-page .detail-quantity input {
+  min-height: 44px;
+  height: 44px;
+  background: white;
+}
+.product-detail-page .detail-quantity input {
+  width: 56px;
+  font-weight: 400;
+  border-inline: 0;
+}
+.product-detail-page .detail-quantity button:hover:not(:disabled) {
+  background: var(--color-secondary-surface);
+}
+.product-detail-page .detail-purchase {
+  min-height: 44px;
+  padding-block: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+.shop-information {
+  max-width: 760px;
+  padding-block: 40px 64px;
+}
+.shop-information > header {
+  margin: 32px 0;
+}
+.shop-information h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.shop-information p {
+  margin-top: 12px;
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+.information-section {
+  padding-block: 24px;
+  border-top: 1px solid var(--color-divider);
+}
+.information-section h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.shop-information > .back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+/* Interaction feedback stays quiet and leaves the resting layout unchanged. */
+button,
+.button {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+button:enabled:active,
+.button:not([aria-disabled='true']):active {
+  scale: 0.97;
+  transition-duration: 70ms;
+}
+
+.search-box {
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.search-box:focus-within {
+  box-shadow: 0 0 0 3px rgb(185 5 4 / 8%);
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:active,
+  .button:not([aria-disabled='true']):active {
+    scale: none;
+  }
+}
+
+.cart-page .cart-clear-mobile,
+.cart-page .summary > .mobile-summary-toggle {
+  display: none;
+}
+@media (max-width: 767px) {
+  .cart-page {
+    padding-bottom: 120px;
+  }
+  .cart-page .page-title-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .cart-page .page-title-row h1 {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+  .cart-page .cart-clear-mobile {
+    display: inline-flex;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 8px 0;
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cart-page .danger-zone {
+    display: none;
+  }
+  .cart-page .cart-line {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px 16px;
+    align-items: start;
+  }
+  .cart-page .cart-image {
+    width: 88px;
+    height: 88px;
+  }
+  .cart-page .cart-line > div:nth-child(2) {
+    display: contents;
+  }
+  .cart-page .cart-line > div:nth-child(2) > a {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cart-page .cart-line > div:nth-child(2) > p {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+  }
+  .cart-page .cart-line > div:nth-child(2) > a {
+    padding-bottom: 30px;
+  }
+  .cart-page .cart-line > div:nth-child(2) strong {
+    font-size: 21px;
+  }
+  .cart-page .quantity {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .cart-page .quantity button {
+    width: 40px;
+  }
+  .cart-page .quantity span {
+    min-width: 28px;
+  }
+  .cart-page .line-total {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: 116px;
+    min-height: 44px;
+  }
+  .cart-page .line-total strong {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .cart-page .summary {
+    position: fixed;
+    inset: auto 0 calc(68px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 16px;
+    padding: 12px 20px;
+    border: 0;
+    border-top: 1px solid #eae6e1;
+    border-radius: 0;
+    background: #faf8f5;
+    max-height: calc(70svh - 68px);
+    overflow-y: auto;
+  }
+  .cart-page .summary > h2 {
+    display: none;
+  }
+  .cart-page .summary > .mobile-summary-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    min-height: 44px;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-align: left;
+  }
+  .cart-page .mobile-summary-toggle strong {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .cart-page .summary > button:not(.mobile-summary-toggle) {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding-inline: 18px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .cart-page .cart-summary-details {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 20px;
+  }
+  .cart-page .summary-open .cart-summary-details {
+    display: block;
+  }
+  body:has(.cart-page .summary) .toast-stack {
+    bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
 }

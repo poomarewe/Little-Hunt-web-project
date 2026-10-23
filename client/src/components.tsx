@@ -108,9 +108,7 @@ export function ProductCard({ product }: { product: Product }) {
           />
         </div>
         <div className="product-copy">
-          <span className="muted small">
-            {product.brandName} · {product.typeName}
-          </span>
+          <span className="product-brand-tag">{product.brandName}</span>
           <h3>{product.name}</h3>
           <strong>{money(product.price)}</strong>
         </div>
@@ -124,7 +122,6 @@ export function ProductCard({ product }: { product: Product }) {
           aria-label={`Add to cart ${product.name}`}
         >
           <Icon name="bag" />
-          <span>Add to cart</span>
         </button>
       )}
     </article>

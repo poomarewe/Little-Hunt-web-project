@@ -16,9 +16,11 @@ describe('notification pills', () => {
       </NotificationProvider>,
     );
     expect(screen.getByRole('status').textContent).toContain('Saved.');
-    expect(screen.getByText('5s')).toBeTruthy();
+    expect(screen.queryByText('5s')).toBeNull();
+    expect(document.querySelector('.toast-progress')).toBeTruthy();
     act(() => vi.advanceTimersByTime(2000));
-    expect(screen.getByText('3s')).toBeTruthy();
+    expect(screen.queryByText('3s')).toBeNull();
+    expect(screen.getByRole('status').textContent).toContain('Saved.');
     act(() => vi.advanceTimersByTime(3000));
     expect(screen.queryByRole('status')).toBeNull();
   });

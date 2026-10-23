@@ -29,7 +29,11 @@ export function Catalog() {
   }
   function search() {
     filter('q', query);
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('catalog')?.scrollIntoView({
+      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    });
   }
   return (
     <>
@@ -117,6 +121,10 @@ export function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   useEffect(() => setQuantity(1), [id]);
   const product = resource.data;
+  const rawDescription = product?.description || '';
+  const creditStart = rawDescription.search(/\n\s*\n(?=Photo by [^\n]+ on Unsplash\.)/);
+  const description = creditStart >= 0 ? rawDescription.slice(0, creditStart) : rawDescription;
+  const photoCredit = creditStart >= 0 ? rawDescription.slice(creditStart).trim() : '';
   return (
     <section className="content product-detail-page">
       <LoadState {...resource} retry={resource.refresh}>
@@ -126,16 +134,13 @@ export function ProductDetail() {
               <div className="detail-image">
                 <ProductImage url={product.imageUrl} name={product.name} />
               </div>
-              <div className="detail-image-caption">
-                <span>{product.brandName}</span>
-                <span>01 / 01</span>
-              </div>
             </div>
             <div className="detail-copy">
-              <p className="detail-kicker">{product.typeName}</p>
+              <p className="detail-kicker">
+                {[product.brandName, product.typeName].filter(Boolean).join(' · ')}
+              </p>
               <h1>{product.name}</h1>
               <p className="price">{money(product.price)}</p>
-              <p className="detail-currency">Price in Thai baht · THB</p>
               {session.user?.role === 'admin' ? (
                 <Link className="button detail-purchase" to={`/admin/products/${id}`}>
                   Edit product
@@ -187,7 +192,6 @@ export function ProductDetail() {
                       add(product, quantity);
                     }}
                   >
-                    <Icon name="bag" />
                     Add to cart
                   </button>
                 </div>
@@ -203,7 +207,7 @@ export function ProductDetail() {
                     <Icon name="plus" />
                   </summary>
                   <div className="detail-accordion-body description-text">
-                    {product.description || 'No description available.'}
+                    {description || 'No description available.'}
                   </div>
                 </details>
                 <details>
@@ -236,6 +240,15 @@ export function ProductDetail() {
                     and confirm your order. You can track your order from the Orders page.
                   </p>
                 </details>
+                {photoCredit && (
+                  <details>
+                    <summary>
+                      Photo credits
+                      <Icon name="plus" />
+                    </summary>
+                    <p className="detail-accordion-body description-text">{photoCredit}</p>
+                  </details>
+                )}
               </div>
               <Link className="detail-continue" to="/home">
                 Explore more products <Icon name="arrow" />

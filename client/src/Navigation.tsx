@@ -111,7 +111,7 @@ export function SiteHeader({
           )}
           {!user && railLink('/register', 'Sign up', 'plus')}
         </nav>
-        <ShopFooter className="rail-footer" accountHref={user ? '/profile' : '/login'} />
+        <ShopFooter className="rail-footer" />
       </aside>
       <header className="site-header site-header-search">
         <Link className="shop-logo" to="/home" aria-label="little haunt Home">

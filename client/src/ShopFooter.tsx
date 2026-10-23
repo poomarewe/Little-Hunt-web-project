@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 export default function ShopFooter({
-  accountHref,
   className = 'site-footer',
 }: {
-  accountHref: string;
   className?: string;
 }) {
   return (
@@ -13,8 +11,8 @@ export default function ShopFooter({
         <span>Little joys, every day.</span>
       </div>
       <nav aria-label="Footer navigation">
-        <Link to="/home">Shop</Link>
-        <Link to={accountHref}>Account</Link>
+        <Link to="/policy">Policy</Link>
+        <Link to="/guidelines">Guidelines</Link>
       </nav>
     </footer>
   );

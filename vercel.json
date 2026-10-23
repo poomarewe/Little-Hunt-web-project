@@ -12,6 +12,14 @@
           "destination": "/index.html"
         },
         {
+          "source": "/policy",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/guidelines",
+          "destination": "/index.html"
+        },
+        {
           "source": "/products/:path*",
           "destination": "/index.html"
         },

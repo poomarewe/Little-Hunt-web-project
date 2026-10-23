@@ -18,6 +18,7 @@ import { AuthPage, Profile } from './pages/Account';
 import { CartPage, Orders, OrderDetail } from './pages/Orders';
 import { AdminProducts, AdminProductEdit, AdminMembers, MemberOrders } from './pages/Admin';
 import ShopFooter from './ShopFooter';
+import { ShopInformation } from './pages/ShopInformation';
 
 function Guard({ children, role }: { children: ReactNode; role?: 'member' | 'admin' }) {
   const { user, loading, error, refreshUser } = useSession();
@@ -69,6 +70,8 @@ function Layout() {
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
           <Route path="/home" element={<Catalog />} />
+          <Route path="/policy" element={<ShopInformation kind="policy" />} />
+          <Route path="/guidelines" element={<ShopInformation kind="guidelines" />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/login" element={<AuthPage key="login" />} />
           <Route path="/register" element={<AuthPage key="register" register />} />
@@ -148,7 +151,7 @@ function Layout() {
         </Routes>
       </main>
       <BottomNavigation role={session.user?.role} cartCount={session.cartCount} />
-      <ShopFooter accountHref={session.user ? '/profile' : '/login'} />
+      <ShopFooter />
     </div>
   );
 }
