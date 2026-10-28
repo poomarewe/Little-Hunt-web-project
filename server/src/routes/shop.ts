@@ -112,6 +112,9 @@ export function shopRoutes(options: ShopOptions) {
         q: z.string().max(150).optional(),
         brandId: uuid.optional(),
         typeId: uuid.optional(),
+        sort: z
+          .enum(['featured', 'newest', 'price-asc', 'price-desc', 'name-asc'])
+          .default('featured'),
         page: z.coerce.number().int().min(1).max(100000).default(1),
         seed: z
           .string()

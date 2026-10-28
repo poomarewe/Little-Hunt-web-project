@@ -6,6 +6,7 @@ import {
   fireEvent,
   render as renderUI,
   screen,
+  within,
   waitFor,
 } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -108,11 +109,23 @@ describe('shop UI flows', () => {
     );
     await screen.findByText('25 items');
     expect(screen.getByRole('heading', { name: 'Shop all' })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Brand'), { target: { value: 'sample' } });
+    fireEvent.click(screen.getByRole('button', { name: /Filters/ }));
+    const filterSheet = document.getElementById('catalog-filter-sheet');
+    expect(filterSheet).toBeTruthy();
+    fireEvent.click(
+      within(within(filterSheet as HTMLElement).getByRole('group', { name: 'Brand' })).getByRole(
+        'button',
+        { name: 'Sample' },
+      ),
+    );
     await waitFor(() =>
       expect(fetch.mock.calls.some(([path]) => path.includes('brandId=sample'))).toBe(true),
     );
-    fireEvent.change(screen.getByLabelText('Product category'), { target: { value: 'sample' } });
+    fireEvent.click(
+      within(
+        within(filterSheet as HTMLElement).getByRole('group', { name: 'Product category' }),
+      ).getByRole('button', { name: 'Sample' }),
+    );
     await waitFor(() =>
       expect(fetch.mock.calls.some(([path]) => path.includes('typeId=sample'))).toBe(true),
     );
