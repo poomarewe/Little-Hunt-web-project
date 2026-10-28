@@ -11,6 +11,7 @@ A responsive storefront and admin application built with React, TypeScript, Expr
 - Registration with live validation, login/logout, profile name and photo updates.
 - Cart quantity changes, item removal, clearing, purchase confirmation, searchable/sortable order history.
 - Admin product/image editing, member listing, account creation, role/status changes, and per-member purchase history.
+- Unified admin workspace at `/admin`, with confirmed-order sales revenue, daily charts, recent orders, and top products for the last 7, 30, or 90 Bangkok calendar days. Sales use historical order prices and represent order values rather than collected payments.
 - Server-enforced permissions, revocable sessions, immutable confirmed purchases, and stored purchase names/prices.
 - Restrained white/red styling, Manrope with IBM Plex Sans Thai fallback, and selected Phosphor outline icons.
 

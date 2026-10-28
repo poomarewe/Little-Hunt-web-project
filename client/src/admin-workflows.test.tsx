@@ -205,3 +205,62 @@ it('protects unsaved product edits when navigating away', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Leave page' }));
   await waitFor(() => expect(screen.getByLabelText('route').textContent).toBe('/admin/products'));
 });
+
+it('opens account creation from the dashboard shortcut and creates a member', async () => {
+  const user = {
+    id: 'admin',
+    name: 'Admin',
+    email: 'admin@example.test',
+    role: 'admin',
+    status: 'active',
+    photoUrl: null,
+  };
+  const fetch = vi.fn(async (path: string, options?: RequestInit) =>
+    response(
+      path === '/api/auth/me'
+        ? user
+        : path === '/api/admin/members' && options?.method === 'POST'
+          ? { id: 'new-member' }
+          : [],
+    ),
+  );
+  vi.stubGlobal('fetch', fetch);
+  render(
+    <MemoryRouter initialEntries={['/admin/members#create-account']}>
+      <NotificationProvider>
+        <SessionProvider>
+          <AdminMembers />
+        </SessionProvider>
+      </NotificationProvider>
+    </MemoryRouter>,
+  );
+  await screen.findByRole('heading', { name: 'Create an account' });
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Name' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
+    target: { value: 'New member' },
+  });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+    target: { value: 'new@example.test' },
+  });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'New-Password123' } });
+  fireEvent.submit(screen.getByRole('button', { name: 'Create account' }).closest('form')!);
+  await waitFor(() =>
+    expect(
+      fetch.mock.calls.some(
+        ([path, options]) => path === '/api/admin/members' && options?.method === 'POST',
+      ),
+    ).toBe(true),
+  );
+  const created = fetch.mock.calls.find(
+    ([path, options]) => path === '/api/admin/members' && options?.method === 'POST',
+  );
+  expect(JSON.parse(created![1]!.body as string)).toEqual({
+    name: 'New member',
+    email: 'new@example.test',
+    password: 'New-Password123',
+    role: 'member',
+  });
+  await waitFor(() =>
+    expect((screen.getByRole('textbox', { name: 'Name' }) as HTMLInputElement).value).toBe(''),
+  );
+});

@@ -109,9 +109,11 @@ describe('icon navigation', () => {
         />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: 'Add product' }).getAttribute('aria-current')).toBe(
+    expect(screen.getByRole('link', { name: 'Manage store' }).getAttribute('aria-current')).toBe(
       'page',
     );
+    expect(screen.getByRole('link', { name: 'Manage store' }).getAttribute('href')).toBe('/admin');
+    expect(screen.queryByRole('link', { name: 'Manage members' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'Cart' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull();
     expect(logout).not.toHaveBeenCalled();

@@ -26,6 +26,7 @@ import {
   cartDetail,
 } from '../services/carts.js';
 import { receiveImage, saveImage } from '../services/uploads.js';
+import { dashboard } from '../services/dashboard.js';
 
 export interface ShopOptions {
   db: Database;
@@ -198,6 +199,17 @@ export function shopRoutes(options: ShopOptions) {
     res.json(result);
   });
 
+  router.get('/admin/dashboard', auth, adminOnly, async (req, res) => {
+    const { days } = z
+      .object({
+        days: z.coerce
+          .number()
+          .pipe(z.union([z.literal(7), z.literal(30), z.literal(90)]))
+          .default(30),
+      })
+      .parse(req.query);
+    res.json(await dashboard(db, days));
+  });
   router.get('/admin/members', auth, adminOnly, async (req, res) => {
     res.json(
       (

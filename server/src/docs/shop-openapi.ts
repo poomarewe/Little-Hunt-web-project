@@ -12,6 +12,39 @@ const array = (name: string) => ({ type: 'array', items: ref(name) });
 const money = { type: 'string', example: '199.00' };
 const quantity = { type: 'integer', minimum: 1, maximum: 999 };
 export const shopSchemas = {
+  Dashboard: object({
+    days: { type: 'integer', enum: [7, 30, 90] },
+    timeZone: { ...string, example: 'Asia/Bangkok' },
+    revenue: money,
+    orderCount: { type: 'integer' },
+    itemsSold: { type: 'integer' },
+    averageOrder: money,
+    allTimeRevenue: money,
+    productCount: { type: 'integer' },
+    memberCount: { type: 'integer' },
+    daily: {
+      type: 'array',
+      items: object({
+        date: { ...string, format: 'date' },
+        revenue: money,
+        orders: { type: 'integer' },
+      }),
+    },
+    recentOrders: {
+      type: 'array',
+      items: object({
+        id: uuid,
+        confirmedAt: { ...string, format: 'date-time' },
+        quantity: { type: 'integer' },
+        total: money,
+        memberName: string,
+      }),
+    },
+    topProducts: {
+      type: 'array',
+      items: object({ id: uuid, name: string, quantity: { type: 'integer' }, revenue: money }),
+    },
+  }),
   Member: object({
     id: uuid,
     email: { ...string, format: 'email' },
@@ -142,6 +175,16 @@ interface Endpoint {
   image?: boolean;
 }
 const endpoints: Endpoint[] = [
+  {
+    method: 'get',
+    path: '/admin/dashboard',
+    summary: 'View store sales and activity',
+    access: 'admin',
+    output: ref('Dashboard'),
+    query: ['days'],
+    description:
+      'Confirmed order snapshots only; excludes drafts and future orders. Periods include today in Asia/Bangkok. Sales values do not represent collected payments. Product and member counts and all-time revenue are independent of the selected period.',
+  },
   {
     method: 'post',
     path: '/auth/register',
@@ -434,13 +477,15 @@ for (const e of endpoints) {
       name: q,
       in: 'query',
       schema:
-        q === 'page'
-          ? { type: 'integer', minimum: 1, default: 1 }
-          : q === 'seed'
-            ? { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]{1,64}$' }
-            : q.endsWith('Id')
-              ? uuid
-              : { ...string, maxLength: 150 },
+        q === 'days'
+          ? { type: 'integer', enum: [7, 30, 90], default: 30 }
+          : q === 'page'
+            ? { type: 'integer', minimum: 1, default: 1 }
+            : q === 'seed'
+              ? { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]{1,64}$' }
+              : q.endsWith('Id')
+                ? uuid
+                : { ...string, maxLength: 150 },
       description:
         q === 'page'
           ? '12 products per page'

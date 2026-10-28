@@ -70,37 +70,15 @@ export function SiteHeader({
             'orders',
             !!user && location.pathname.startsWith('/orders'),
           )}
-          {user?.role === 'admin' ? (
-            <>
-              {railLink(
-                '/admin/products',
-                'Manage store',
-                'store',
-                location.pathname.startsWith('/admin/products') &&
-                  !location.pathname.endsWith('/new'),
+          {user?.role === 'admin'
+            ? railLink('/admin', 'Manage store', 'store', location.pathname.startsWith('/admin'))
+            : railLink(
+                user ? '/cart' : '/login',
+                `Cart${user ? ` ${cartCount} items` : ''}`,
+                'bag',
+                !!user && location.pathname === '/cart',
+                user ? cartCount : 0,
               )}
-              {railLink(
-                '/admin/members',
-                'Manage members',
-                'user',
-                location.pathname.startsWith('/admin/members'),
-              )}
-              {railLink(
-                '/admin/products/new',
-                'Add product',
-                'plus',
-                location.pathname === '/admin/products/new',
-              )}
-            </>
-          ) : (
-            railLink(
-              user ? '/cart' : '/login',
-              `Cart${user ? ` ${cartCount} items` : ''}`,
-              'bag',
-              !!user && location.pathname === '/cart',
-              user ? cartCount : 0,
-            )
-          )}
         </nav>
         <nav className="rail-account" aria-label="Your account">
           {railLink(
@@ -170,10 +148,13 @@ export function BottomNavigation({
       active: location.pathname === '/home' && !searchActive,
     },
     {
-      to: role ? '/orders' : '/login',
-      label: 'Orders',
-      icon: 'orders',
-      active: location.pathname.startsWith('/orders'),
+      to: role === 'admin' ? '/admin' : role ? '/orders' : '/login',
+      label: role === 'admin' ? 'Dashboard' : 'Orders',
+      icon: role === 'admin' ? 'store' : 'orders',
+      active:
+        role === 'admin'
+          ? location.pathname.startsWith('/admin') && location.pathname !== '/admin/products/new'
+          : location.pathname.startsWith('/orders'),
     },
     {
       to: centralTarget,

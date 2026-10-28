@@ -2,33 +2,13 @@ import { AdminProductForm } from '../AdminProductForm';
 import { useConfirmation } from '../confirmation';
 import { Icon } from '../design';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
+import { Link, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import { api, json, money, useAction, useResource } from '../api';
 import { LoadState, Notice, ProductImage } from '../components';
 import type { Product, ProductList, Lookup, Member, Order } from '../types';
 import { useSession } from '../session';
 import { OrderTable, HistoryCard } from './Orders';
 
-function AdminTabs({ members = false }: { members?: boolean }) {
-  return (
-    <nav className="admin-tabs" aria-label="Store management">
-      <Link
-        className={members ? '' : 'active'}
-        to="/admin/products"
-        aria-current={members ? undefined : 'page'}
-      >
-        Products
-      </Link>
-      <Link
-        className={members ? 'active' : ''}
-        to="/admin/members"
-        aria-current={members ? 'page' : undefined}
-      >
-        Members
-      </Link>
-    </nav>
-  );
-}
 export function AdminProducts() {
   const location = useLocation();
   const [params, setParams] = useSearchParams();
@@ -52,7 +32,7 @@ export function AdminProducts() {
     setParams(next);
   }
   return (
-    <section className="content secondary-page">
+    <section className="admin-page">
       <Notice
         success={location.state?.productSaved ? 'Product saved.' : ''}
         notificationId={location.key}
@@ -66,7 +46,6 @@ export function AdminProducts() {
           <Icon name="plus" /> Add product
         </Link>
       </div>
-      <AdminTabs />
       <div className="admin-list-toolbar">
         <label>
           <Icon name="search" />
@@ -155,9 +134,8 @@ export function AdminProductEdit() {
     brands = useResource<Lookup[]>('/brands'),
     types = useResource<Lookup[]>('/product-types');
   return (
-    <section className="content secondary-page">
+    <section className="admin-page">
       <h1>{id === 'new' ? 'Add product' : 'Edit product'}</h1>
-      <AdminTabs />
       <LoadState
         loading={resource.loading || brands.loading || types.loading}
         error={resource.error || brands.error || types.error}
@@ -202,8 +180,15 @@ function MemberRow({
     <tr>
       <td>
         {confirmationDialog}
-        <strong>{member.name}</strong>
-        <div className="small muted">{member.email}</div>
+        <div className="admin-member-identity">
+          <span className="admin-member-avatar" aria-hidden="true">
+            {member.name.trim().slice(0, 1).toUpperCase()}
+          </span>
+          <div>
+            <strong>{member.name}</strong>
+            <div className="small muted">{member.email}</div>
+          </div>
+        </div>
         {protectedAdmin && (
           <p className="admin-access-note">
             Last active administrator — add another before changing access.
@@ -269,6 +254,14 @@ function MemberRow({
   );
 }
 export function AdminMembers() {
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash === '#create-account') {
+      const form = document.getElementById('create-account');
+      form?.scrollIntoView?.({ block: 'start' });
+      form?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+    }
+  }, [location.hash]);
   const resource = useResource<Member[]>('/admin/members'),
     action = useAction();
   const { confirm, confirmationDialog } = useConfirmation();
@@ -278,17 +271,23 @@ export function AdminMembers() {
       `${member.name} ${member.email}`.toLowerCase().includes(query.toLowerCase()),
     ) || [];
   return (
-    <section className="content secondary-page">
+    <section className="admin-page admin-members-page">
       {confirmationDialog}
-      <p className="eyebrow">ADMIN / MEMBERS</p>
       <div className="page-title-row">
-        <h1>Manage members</h1>
-        <a className="button secondary" href="#create-account">
+        <div>
+          <h1>Manage members</h1>
+          <p className="muted">Your people, their accounts, and a little care.</p>
+        </div>
+        <a className="button" href="#create-account">
           <Icon name="plus" />
           Create account
         </a>
       </div>
-      <AdminTabs members />
+      <div className="admin-member-summary">
+        <span>{resource.data?.length ?? '—'} accounts</span>
+        <span>{resource.data?.filter((m) => m.status === 'active').length ?? '—'} active</span>
+        <span>{resource.data?.filter((m) => m.role === 'admin').length ?? '—'} administrators</span>
+      </div>
       <div className="panel">
         <label className="member-search">
           Search members
@@ -353,6 +352,7 @@ export function AdminMembers() {
           }, 'Account created.');
         }}
       >
+        <p className="eyebrow">A NEW FACE AT LITTLE HAUNT</p>
         <h2>Create an account</h2>
         <p className="form-section-note">
           New accounts are members by default. Choose Administrator only for trusted store managers.
@@ -397,9 +397,8 @@ export function MemberOrders() {
   const { id } = useParams(),
     resource = useResource<Order[]>(`/admin/members/${id}/orders`);
   return (
-    <section className="content secondary-page">
+    <section className="admin-page">
       <h1>Member order history</h1>
-      <AdminTabs members />
       <p className="muted small">Member {id}</p>
       <div className="panel">
         <LoadState {...resource} retry={resource.refresh}>

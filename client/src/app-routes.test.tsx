@@ -56,3 +56,13 @@ it('opens a lazy information page directly', async () => {
   expect(await screen.findByRole('heading', { name: 'Shop policy' })).toBeTruthy();
   expect(screen.queryByRole('status', { name: 'Loading page' })).toBeNull();
 });
+
+it('keeps the unified admin workspace behind the administrator guard', async () => {
+  window.history.replaceState(null, '', '/admin');
+  render(<App />);
+  expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeTruthy();
+  expect(window.location.pathname).toBe('/login');
+  expect(
+    vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes('/admin/dashboard')),
+  ).toBe(false);
+});

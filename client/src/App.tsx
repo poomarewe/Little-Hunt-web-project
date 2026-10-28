@@ -30,6 +30,12 @@ const OrderDetail = lazy(() =>
 const AdminProducts = lazy(() =>
   import('./pages/Admin').then((page) => ({ default: page.AdminProducts })),
 );
+const AdminWorkspace = lazy(() =>
+  import('./pages/AdminDashboard').then((page) => ({ default: page.AdminWorkspace })),
+);
+const AdminDashboard = lazy(() =>
+  import('./pages/AdminDashboard').then((page) => ({ default: page.AdminDashboard })),
+);
 const AdminProductEdit = lazy(() =>
   import('./pages/Admin').then((page) => ({ default: page.AdminProductEdit })),
 );
@@ -160,37 +166,19 @@ function Layout() {
                 }
               />
               <Route
-                path="/admin/products"
+                path="/admin"
                 element={
                   <Guard role="admin">
-                    <AdminProducts />
+                    <AdminWorkspace />
                   </Guard>
                 }
-              />
-              <Route
-                path="/admin/products/:id"
-                element={
-                  <Guard role="admin">
-                    <AdminProductEdit />
-                  </Guard>
-                }
-              />
-              <Route
-                path="/admin/members"
-                element={
-                  <Guard role="admin">
-                    <AdminMembers />
-                  </Guard>
-                }
-              />
-              <Route
-                path="/admin/members/:id/orders"
-                element={
-                  <Guard role="admin">
-                    <MemberOrders />
-                  </Guard>
-                }
-              />
+              >
+                <Route index element={<AdminDashboard />} />
+                <Route path="products" element={<AdminProducts />} />
+                <Route path="products/:id" element={<AdminProductEdit />} />
+                <Route path="members" element={<AdminMembers />} />
+                <Route path="members/:id/orders" element={<MemberOrders />} />
+              </Route>
               <Route
                 path="*"
                 element={

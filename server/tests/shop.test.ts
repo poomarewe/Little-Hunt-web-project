@@ -71,6 +71,94 @@ afterAll(async () => {
   if (directory) await rm(directory, { recursive: true, force: true });
 });
 describe('shop integration with isolated PostgreSQL', () => {
+  it('restricts the dashboard to admins and returns zero-filled empty periods', async () => {
+    expect((await request(app).get('/api/admin/dashboard')).status).toBe(401);
+    expect(
+      (
+        await request(app)
+          .get('/api/admin/dashboard')
+          .set('Cookie', await cookie())
+      ).status,
+    ).toBe(403);
+    const a = await adminCookie();
+    const result = await request(app).get('/api/admin/dashboard').set('Cookie', a);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({
+      days: 30,
+      timeZone: 'Asia/Bangkok',
+      revenue: '0.00',
+      orderCount: 0,
+      itemsSold: 0,
+      averageOrder: '0.00',
+      allTimeRevenue: '0.00',
+      productCount: 1,
+      memberCount: 2,
+      topProducts: [],
+      recentOrders: [],
+    });
+    expect(result.body.daily).toHaveLength(30);
+    expect(
+      result.body.daily.every(
+        (d: { revenue: string; orders: number }) => d.revenue === '0.00' && d.orders === 0,
+      ),
+    ).toBe(true);
+    expect((await request(app).get('/api/admin/dashboard?days=8').set('Cookie', a)).status).toBe(
+      400,
+    );
+    expect(
+      (await request(app).get('/api/admin/dashboard?days=invalid').set('Cookie', a)).status,
+    ).toBe(400);
+  });
+  it('calculates dashboard sales from snapshots, excludes drafts, and respects Bangkok calendar periods', async () => {
+    async function order(daysAgo: number, quantity: number) {
+      const id = randomUUID();
+      await db.query('INSERT INTO carts(id,member_id) VALUES($1,$2)', [id, ids.member]);
+      await db.query(
+        'INSERT INTO cart_items(cart_id,product_id,quantity,unit_price,product_name) VALUES($1,$2,$3,19.95,$4)',
+        [id, ids.product, quantity, 'Original product'],
+      );
+      await db.query(
+        "UPDATE carts SET status='confirmed',confirmed_at=((now() AT TIME ZONE 'Asia/Bangkok')::date-$2::int)::timestamp AT TIME ZONE 'Asia/Bangkok' WHERE id=$1",
+        [id, daysAgo],
+      );
+      return id;
+    }
+    const today = await order(0, 2);
+    await order(6, 1);
+    await order(7, 4);
+    await order(35, 5);
+    await db.query("UPDATE products SET price=999,name='Changed name' WHERE id=$1", [ids.product]);
+    const c = await cookie();
+    await request(app)
+      .post('/api/cart/items')
+      .set('Cookie', c)
+      .send({ productId: ids.product, quantity: 99 });
+    const a = await adminCookie();
+    const result = await request(app).get('/api/admin/dashboard?days=7').set('Cookie', a);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({
+      revenue: '59.85',
+      orderCount: 2,
+      itemsSold: 3,
+      averageOrder: '29.93',
+      allTimeRevenue: '239.40',
+    });
+    expect(result.body.daily).toHaveLength(7);
+    expect(result.body.daily[0]).toMatchObject({ revenue: '19.95', orders: 1 });
+    expect(result.body.daily[6]).toMatchObject({ revenue: '39.90', orders: 1 });
+    expect(result.body.recentOrders[0]).toMatchObject({
+      id: today,
+      total: '39.90',
+      memberName: 'Test member',
+    });
+    expect(result.body.topProducts).toEqual([
+      { id: ids.product, name: 'Original product', quantity: 3, revenue: '59.85' },
+    ]);
+    const month = await request(app).get('/api/admin/dashboard?days=30').set('Cookie', a);
+    expect(month.body).toMatchObject({ revenue: '139.65', orderCount: 3, itemsSold: 7 });
+    const quarter = await request(app).get('/api/admin/dashboard?days=90').set('Cookie', a);
+    expect(quarter.body).toMatchObject({ revenue: '239.40', orderCount: 4, itemsSold: 12 });
+  });
   it('keeps session checks and logout outside the credential-attempt rate limit', async () => {
     const limitedApp = createApp(async () => {}, { db, secret, uploadDir: directory });
     for (let attempt = 0; attempt < 45; attempt++) {

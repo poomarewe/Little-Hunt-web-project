@@ -175,9 +175,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
             {fieldError('password')}
             {register && (
               <>
-                <p className="auth-password-hint">
-                  Use at least 8 characters.
-                </p>
+                <p className="auth-password-hint">Use at least 8 characters.</p>
                 <div className="auth-field">
                   <label className="sr-only" htmlFor="auth-confirm">
                     Confirm password
@@ -260,6 +258,9 @@ export function Profile() {
             </Link>
             {user?.role === 'admin' ? (
               <>
+                <Link to="/admin">
+                  Store dashboard <Icon name="arrow" />
+                </Link>
                 <Link to="/admin/products">
                   Manage products <Icon name="arrow" />
                 </Link>

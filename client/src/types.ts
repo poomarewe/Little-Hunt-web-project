@@ -51,3 +51,17 @@ export interface Order {
   quantity: number;
   total: string;
 }
+export interface AdminDashboardData {
+  days: number;
+  timeZone: string;
+  revenue: string;
+  orderCount: number;
+  itemsSold: number;
+  averageOrder: string;
+  allTimeRevenue: string;
+  productCount: number;
+  memberCount: number;
+  daily: { date: string; revenue: string; orders: number }[];
+  recentOrders: (Order & { memberName: string })[];
+  topProducts: { id: string; name: string; quantity: number; revenue: string }[];
+}

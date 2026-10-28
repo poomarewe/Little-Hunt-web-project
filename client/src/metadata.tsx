@@ -53,6 +53,9 @@ export function PageMetadata() {
       '/cart': 'Shopping cart',
       '/orders': 'Your orders',
       '/profile': 'Your account',
+      '/admin': 'Store dashboard',
+      '/admin/products': 'Manage products',
+      '/admin/members': 'Manage members',
     };
     const product = /^\/products\/[^/]+$/.test(pathname);
     const index = ['/home', '/policy', '/guidelines'].includes(pathname) || product;
